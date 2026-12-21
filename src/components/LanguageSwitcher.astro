@@ -1,0 +1,57 @@
+---
+import { languages, defaultLocale } from '../i18n/config';
+
+const { locale = defaultLocale } = Astro.props;
+---
+
+<div class="language-switcher">
+  <select onchange="(e) => window.location.href = e.target.value" value={locale}>
+    {Object.entries(languages).map(([code, info]) => (
+      <option value={`/${code === defaultLocale ? '' : code + '/'}`} selected={code === locale}>
+        {info.nativeName}
+      </option>
+    ))}
+  </select>
+</div>
+
+<style>
+  .language-switcher {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 100;
+  }
+
+  select {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  select:hover {
+    border-color: var(--violet);
+  }
+
+  select:focus {
+    outline: none;
+    border-color: var(--violet-light);
+    box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2);
+  }
+
+  @media (max-width: 768px) {
+    .language-switcher {
+      top: 0.5rem;
+      right: 0.5rem;
+    }
+
+    select {
+      padding: 0.375rem 0.75rem;
+      font-size: 0.75rem;
+    }
+  }
+</style>
