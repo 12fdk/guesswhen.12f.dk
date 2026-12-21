@@ -4,7 +4,9 @@ import Logo from '../components/Logo.astro';
 import AppStoreBadge from '../components/AppStoreBadge.astro';
 import FeatureCard from '../components/FeatureCard.astro';
 
-const basePath = import.meta.env.BASE_URL;
+const basePath = import.meta.env.BASE_URL.endsWith('/') 
+  ? import.meta.env.BASE_URL 
+  : import.meta.env.BASE_URL + '/';
 ---
 
 <Layout title="GuessWhen - Year Guessing Party Quiz Game">
