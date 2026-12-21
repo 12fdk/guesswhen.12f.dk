@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import Logo from '../components/Logo.astro';
 import AppStoreBadge from '../components/AppStoreBadge.astro';
 import FeatureCard from '../components/FeatureCard.astro';
+
+const basePath = import.meta.env.BASE_URL;
 ---
 
 <Layout title="GuessWhen - Year Guessing Party Quiz Game">
@@ -21,7 +23,7 @@ import FeatureCard from '../components/FeatureCard.astro';
 		</section>
 
 		<section class="app-preview">
-			<img src="/app-mockup.png" alt="GuessWhen app interface showing the dark neon design with violet accents" class="mockup-image" />
+			<img src={`${basePath}app-mockup.png`} alt="GuessWhen app interface showing the dark neon design with violet accents" class="mockup-image" />
 		</section>
 
 		<section class="features">
