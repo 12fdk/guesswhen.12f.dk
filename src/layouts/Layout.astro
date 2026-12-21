@@ -1,0 +1,70 @@
+---
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "3 hints. 1 year. Closest wins. The social trivia game for game nights, birthdays, and parties." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		
+		<!-- Open Graph -->
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://guesswhen.12f.dk" />
+		
+		<!-- Twitter -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		
+		<style is:global>
+			:root {
+				--bg: #0E0B15;
+				--card: #16121F;
+				--border: #30263F;
+				--violet: #A855F7;
+				--violet-light: #D0A6FF;
+				--text-secondary: #A89BB8;
+				--text: #F8F6FA;
+			}
+			
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+			
+			body {
+				font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+				background: var(--bg);
+				color: var(--text);
+				line-height: 1.6;
+				-webkit-font-smoothing: antialiased;
+			}
+			
+			a {
+				color: var(--violet-light);
+				text-decoration: none;
+			}
+			
+			a:hover {
+				text-decoration: underline;
+			}
+		</style>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
