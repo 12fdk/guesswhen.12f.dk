@@ -5,28 +5,32 @@ interface Props {
 	title: string;
 	description?: string;
 	locale?: string;
+	canonical?: string;
 }
 
-const { title, description = "3 hints. 1 year. Closest wins. The social trivia game for game nights, birthdays, and parties.", locale = defaultLocale } = Astro.props;
+const { title, description = "3 hints. 1 year. Closest wins. The social trivia game for game nights, birthdays, and parties.", locale = defaultLocale, canonical } = Astro.props;
 const langInfo = getLanguageInfo(locale);
+const { locales } = await import('../i18n/config');
 ---
 
 <!doctype html>
 <html lang={locale} dir={langInfo.dir}>
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		{canonical && <link rel="canonical" href={canonical} />}
 		
 		<!-- Open Graph -->
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://guesswhen.12f.dk" />
+		<meta property="og:url" content={canonical || "https://guesswhen.12f.dk"} />
+		<meta property="og:image" content="https://guesswhen.12f.dk/app-icon.png" />
 		
 		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
@@ -34,9 +38,9 @@ const langInfo = getLanguageInfo(locale);
 		<meta name="twitter:description" content={description} />
 		
 		<!-- Hreflang tags for SEO -->
-		<link rel="alternate" hreflang="x-default" href="https://12fdk.github.io/guesswhen.12f.dk/" />
-		{Object.keys(getLanguageInfo).map(lang => (
-			<link rel="alternate" hreflang={lang} href={`https://12fdk.github.io/guesswhen.12f.dk/${lang === defaultLocale ? '' : lang + '/'}`} />
+		<link rel="alternate" hreflang="x-default" href={Astro.site?.href || "https://guesswhen.12f.dk/"} />
+		{locales.map(lang => (
+			<link rel="alternate" hreflang={lang} href={`${Astro.site?.href || "https://guesswhen.12f.dk/"}${lang === defaultLocale ? '' : lang + '/'}`} />
 		))}
 		
 		<style is:global>
@@ -72,6 +76,11 @@ const langInfo = getLanguageInfo(locale);
 			a:hover {
 				text-decoration: underline;
 			}
+
+			*:focus-visible {
+				outline: 2px solid var(--violet-light);
+				outline-offset: 2px;
+			}
 			
 			/* RTL support */
 			[dir="rtl"] {
@@ -88,6 +97,17 @@ const langInfo = getLanguageInfo(locale);
 			
 			[dir="rtl"] .list {
 				direction: rtl;
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				*,
+				*::before,
+				*::after {
+					animation-duration: 0.01ms !important;
+					animation-iteration-count: 1 !important;
+					transition-duration: 0.01ms !important;
+					scroll-behavior: auto !important;
+				}
 			}
 		</style>
 	</head>
