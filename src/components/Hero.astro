@@ -7,9 +7,15 @@ interface Props {
   tagline: string;
   description: string;
   ctaNote: string;
+  appPreview: {
+    alt: string;
+  };
 }
 
-const { tagline, description, ctaNote } = Astro.props;
+const { tagline, description, ctaNote, appPreview } = Astro.props;
+const basePath = import.meta.env.BASE_URL.endsWith('/') 
+  ? import.meta.env.BASE_URL 
+  : import.meta.env.BASE_URL + '/';
 ---
 
 <section class="hero">
@@ -27,6 +33,10 @@ const { tagline, description, ctaNote } = Astro.props;
       <TimelineVisual />
     </div>
   </div>
+</section>
+
+<section class="app-preview">
+  <img src={`${basePath}app-mockup.png`} alt={appPreview.alt} class="mockup-image" loading="eager" />
 </section>
 
 <style>
@@ -118,6 +128,27 @@ const { tagline, description, ctaNote } = Astro.props;
 
     .description {
       font-size: 1rem;
+    }
+  }
+
+  .app-preview {
+    padding: 4rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .mockup-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(168, 85, 247, 0.3);
+  }
+
+  @media (max-width: 768px) {
+    .app-preview {
+      padding: 3rem 1rem;
     }
   }
 </style>
