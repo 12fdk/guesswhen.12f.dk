@@ -5,7 +5,7 @@ import { locales, defaultLocale } from './src/i18n/config.ts';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://12fdk.github.io',
-	base: '/guesswhen.12f.dk',
+	base: '/guesswhen.12f.dk/',
 	i18n: {
 		defaultLocale,
 		locales,
