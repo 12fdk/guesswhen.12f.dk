@@ -6,7 +6,7 @@ export default {
   hero: {
     tagline: '3 hints. 1 year. Closest wins.',
     description: 'Test your historical instincts. Three hints appear—one per category—all pointing to the same year. Swipe the timeline slider and lock in your guess.',
-    ctaNote: 'Available on the App Store',
+    ctaNote: 'Coming soon to iPhone and iPad',
   },
   appPreview: {
     alt: 'GuessWhen app interface showing the dark neon design with violet accents',

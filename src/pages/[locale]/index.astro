@@ -4,10 +4,9 @@ import Logo from '../../components/Logo.astro';
 import AppStoreBadge from '../../components/AppStoreBadge.astro';
 import FeatureCard from '../../components/FeatureCard.astro';
 import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { getTranslation, getLanguageInfo, defaultLocale } from '../../i18n/index';
+import { getTranslation, getLanguageInfo, defaultLocale, locales } from '../../i18n/index';
 
 export function getStaticPaths() {
-  const { locales } = require('../../i18n/config');
   return locales.map(locale => ({
     params: { locale },
     props: { locale }
@@ -25,10 +24,10 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
   : import.meta.env.BASE_URL + '/';
 ---
 
-<Layout title={t.meta.title} description={t.meta.description}>
-  <LanguageSwitcher locale={actualLocale} />
-  
+<Layout title={t.meta.title} description={t.meta.description} locale={actualLocale}>
   <main dir={langInfo.dir}>
+    <LanguageSwitcher locale={actualLocale} />
+    
     <section class="hero">
       <Logo />
       <p class="tagline">{t.hero.tagline}</p>
@@ -36,7 +35,7 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
         {t.hero.description}
       </p>
       <div class="cta">
-        <AppStoreBadge />
+        <AppStoreBadge comingSoon={true} />
         <p class="cta-note">{t.hero.ctaNote}</p>
       </div>
     </section>
@@ -75,7 +74,7 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
     <section class="final-cta">
       <h2>{t.finalCta.title}</h2>
       <p>{t.finalCta.description}</p>
-      <AppStoreBadge />
+      <AppStoreBadge comingSoon={true} />
     </section>
   </main>
 </Layout>

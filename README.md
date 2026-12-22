@@ -43,9 +43,9 @@ See `design.md` for complete design documentation including:
 
 ## App Information
 
-- **App Store**: [Coming Soon]
-- **Support**: https://guesswhen.app/support
-- **Privacy**: https://guesswhen.app/privacy
+- **App Store**: Coming Soon (currently in TestFlight beta)
+- **Support**: https://guesswhen.12f.dk/support
+- **Privacy**: https://guesswhen.12f.dk/privacy
 
 ## Repository
 
