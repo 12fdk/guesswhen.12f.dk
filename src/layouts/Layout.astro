@@ -1,5 +1,6 @@
 ---
 import { getLanguageInfo, defaultLocale } from '../i18n/index';
+import Footer from '../components/Footer.astro';
 
 interface Props {
 	title: string;
@@ -113,6 +114,6 @@ const { locales } = await import('../i18n/config');
 	</head>
 	<body>
 		<slot />
-		<Astro.self />
+		<Footer locale={locale} />
 	</body>
 </html>
