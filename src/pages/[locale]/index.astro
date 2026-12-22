@@ -1,10 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Logo from '../../components/Logo.astro';
+import Hero from '../../components/Hero.astro';
+import FeatureItem from '../../components/FeatureItem.astro';
+import OccasionGrid from '../../components/OccasionGrid.astro';
 import AppStoreBadge from '../../components/AppStoreBadge.astro';
-import FeatureCard from '../../components/FeatureCard.astro';
 import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
 import { getTranslation, getLanguageInfo, defaultLocale, locales } from '../../i18n/index';
+import { Question, Trophy, Users, WifiSlash, Eye, ShareNetwork, Globe, ShieldCheck } from '@phosphor-icons/react';
 
 export function getStaticPaths() {
   return locales.map(locale => ({
@@ -28,214 +30,180 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
   <main dir={langInfo.dir}>
     <LanguageSwitcher locale={actualLocale} />
     
-    <section class="hero">
-      <Logo />
-      <p class="tagline">{t.hero.tagline}</p>
-      <p class="description">
-        {t.hero.description}
-      </p>
-      <div class="cta">
-        <AppStoreBadge comingSoon={true} />
-        <p class="cta-note">{t.hero.ctaNote}</p>
+    <Hero 
+      tagline={t.hero.tagline}
+      description={t.hero.description}
+      ctaNote={t.hero.ctaNote}
+    />
+
+    <section class="how-to-play">
+      <div class="section-container">
+        <h2 class="section-title">{t.howToPlay.title}</h2>
+        <div class="features-grid">
+          {t.howToPlay.features.map((feature, i) => (
+            <FeatureItem>
+              <Fragment slot="icon">
+                {i === 0 && <Question size={24} weight="bold" />}
+                {i === 1 && <Trophy size={24} weight="bold" />}
+                {i === 2 && <Users size={24} weight="bold" />}
+                {i === 3 && <WifiSlash size={24} weight="bold" />}
+              </Fragment>
+              <h3 class="feature-title" slot="title">{feature.title}</h3>
+              <p class="feature-description" slot="description">{feature.description}</p>
+            </FeatureItem>
+          ))}
+        </div>
       </div>
     </section>
 
-    <section class="app-preview">
-      <img src={`${basePath}app-icon.png`} alt={t.appPreview.alt} class="mockup-image" width="170" height="170" />
-    </section>
-
     <section class="features">
-      <h2>{t.howToPlay.title}</h2>
-      <div class="feature-grid">
-        {t.howToPlay.features.map((feature) => (
-          <FeatureCard title={feature.title} description={feature.description} />
-        ))}
-      </div>
-    </section>
-
-    <section class="features">
-      <h2>{t.features.title}</h2>
-      <div class="feature-grid">
-        {t.features.items.map((item) => (
-          <FeatureCard title={item.title} description={item.description} />
-        ))}
+      <div class="section-container">
+        <h2 class="section-title">{t.features.title}</h2>
+        <div class="features-grid">
+          {t.features.items.map((item, i) => (
+            <FeatureItem>
+              <Fragment slot="icon">
+                {i === 0 && <Eye size={24} weight="bold" />}
+                {i === 1 && <ShareNetwork size={24} weight="bold" />}
+                {i === 2 && <Globe size={24} weight="bold" />}
+                {i === 3 && <ShieldCheck size={24} weight="bold" />}
+              </Fragment>
+              <h3 class="feature-title" slot="title">{item.title}</h3>
+              <p class="feature-description" slot="description">{item.description}</p>
+            </FeatureItem>
+          ))}
+        </div>
       </div>
     </section>
 
     <section class="perfect-for">
-      <h2>{t.perfectFor.title}</h2>
-      <ul class="list">
-        {t.perfectFor.items.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
+      <div class="section-container">
+        <h2 class="section-title">{t.perfectFor.title}</h2>
+        <OccasionGrid items={t.perfectFor.items} />
+      </div>
     </section>
 
     <section class="final-cta">
-      <h2>{t.finalCta.title}</h2>
-      <p>{t.finalCta.description}</p>
-      <AppStoreBadge comingSoon={true} />
+      <div class="cta-container">
+        <h2 class="cta-title">{t.finalCta.title}</h2>
+        <p class="cta-description">{t.finalCta.description}</p>
+        <AppStoreBadge comingSoon={true} />
+      </div>
     </section>
 
-    <section class="footer-spacer"></section>
+    <div class="footer-spacer"></div>
   </main>
 </Layout>
 
-<style is:global>
+<style>
   main {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 2rem;
+    padding: 6rem 2rem;
   }
 
-  .hero {
-    text-align: center;
-    padding: 4rem 0;
-  }
-
-  .tagline {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 1rem;
-  }
-
-  .description {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    max-width: 600px;
-    margin: 0 auto 2rem;
-    line-height: 1.6;
-  }
-
-  .cta {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .cta-note {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-  }
-
-  .features {
-    padding: 4rem 0;
-  }
-
-  .features h2 {
+  .section-title {
     font-size: 2.5rem;
     font-weight: 700;
-    text-align: center;
-    margin-bottom: 3rem;
     color: var(--text);
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+    text-align: center;
   }
 
-  .feature-grid {
+  .features-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 1.5rem;
   }
 
+  .how-to-play {
+    background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.03) 100%);
+  }
+
+  .features {
+    background: transparent;
+  }
+
   .perfect-for {
-    padding: 4rem 0;
-    text-align: center;
-  }
-
-  .perfect-for h2 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 2rem;
-    color: var(--text);
-  }
-
-  .list {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .list li {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1rem;
-    color: var(--text);
-    font-size: 1rem;
+    background: linear-gradient(180deg, rgba(168, 85, 247, 0.03) 0%, transparent 100%);
   }
 
   .final-cta {
-    text-align: center;
-    padding: 4rem 0;
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(208, 166, 255, 0.1) 100%);
-    border-radius: 24px;
-    margin: 2rem 0;
+    padding: 6rem 2rem;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.12) 0%, rgba(208, 166, 255, 0.08) 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
   }
 
-  .final-cta h2 {
+  .cta-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .cta-title {
     font-size: 2.5rem;
     font-weight: 700;
-    margin-bottom: 1rem;
     color: var(--text);
+    letter-spacing: -0.02em;
   }
 
-  .final-cta p {
+  .cta-description {
     font-size: 1.25rem;
     color: var(--text-secondary);
-    margin-bottom: 2rem;
+    line-height: 1.6;
+    max-width: 600px;
   }
 
-  .app-preview {
-    padding: 2rem 0;
-    text-align: center;
+  .footer-spacer {
+    height: 2rem;
   }
 
-  .mockup-image {
-    max-width: 100%;
-    height: auto;
-    border-radius: 24px;
-    border: 1px solid var(--border);
-    box-shadow: 0 20px 60px rgba(168, 85, 247, 0.2);
+  @media (max-width: 1024px) {
+    .section-container {
+      padding: 4rem 2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 2.5rem;
+    }
   }
 
   @media (max-width: 768px) {
-    main {
-      padding: 1rem;
+    .section-container {
+      padding: 3rem 1rem;
     }
 
-    .hero {
-      padding: 2rem 0;
+    .section-title {
+      font-size: 1.75rem;
+      margin-bottom: 2rem;
     }
 
-    .features h2,
-    .perfect-for h2,
-    .final-cta h2 {
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-title {
       font-size: 2rem;
     }
 
-    .feature-grid {
-      grid-template-columns: 1fr;
+    .cta-description {
+      font-size: 1.125rem;
     }
 
-    .list {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* RTL support */
-  [dir="rtl"] .language-switcher {
-    right: auto;
-    left: 1rem;
-  }
-
-  @media (max-width: 768px) {
-    [dir="rtl"] .language-switcher {
-      right: auto;
-      left: 0.5rem;
+    .final-cta {
+      padding: 4rem 1rem;
     }
   }
 </style>

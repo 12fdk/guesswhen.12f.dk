@@ -5,7 +5,7 @@ export default {
   },
   hero: {
     tagline: '3 pistas. 1 año. Gana el más cercano.',
-    description: 'Pon a prueba tus instintos históricos. Aparecen tres pistas—una por categoría—todas apuntando al mismo año. Desliza el control deslizante de la línea de tiempo y bloquea tu suposición.',
+    description: 'Pon a prueba tus instintos históricos. Aparecen tres pistas, una por categoría, todas apuntando al mismo año. Desliza el control deslizante de la línea de tiempo y bloquea tu suposición.',
     ctaNote: 'Disponible en el App Store',
   },
   appPreview: {
@@ -16,7 +16,7 @@ export default {
     features: [
       {
         title: 'Tres Pistas Misteriosas',
-        description: 'Cada ronda revela tres pistas de diferentes categorías—historia, música, deportes, cultura pop—todas apuntando a un año.',
+        description: 'Cada ronda revela tres pistas de diferentes categorías, todas apuntando a un año.',
       },
       {
         title: 'Control Deslizante de Línea de Tiempo',
@@ -49,7 +49,7 @@ export default {
       },
       {
         title: 'Sin Cuentas, Sin Anuncios',
-        description: 'Diversión de trivia pura sin distracciones. Descarga y juega inmediatamente—sin registros ni publicidad.',
+        description: 'Diversión de trivia pura sin distracciones. Descarga y juega inmediatamente, sin registros ni publicidad.',
       },
     ],
   },

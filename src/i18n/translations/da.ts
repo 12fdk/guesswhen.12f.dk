@@ -5,7 +5,7 @@ export default {
   },
   hero: {
     tagline: '3 hints. 1 år. Nærmest vinder.',
-    description: 'Test dine historiske instinkter. Tre hints vises—one per kategori—alle peger på det samme år. Swipe tidslinjekontrollen og lås dit gæt.',
+    description: 'Test dine historiske instinkter. Tre hints vises, én per kategori, alle peger på det samme år. Swipe tidslinjekontrollen og lås dit gæt.',
     ctaNote: 'Kommer snart',
   },
   appPreview: {
@@ -16,7 +16,7 @@ export default {
     features: [
       {
         title: 'Tre mysteriöse hints',
-        description: 'Hver runde afslører tre hints fra forskellige kategorier—historie, musik, sport, popkultur—alle peger på ét år.',
+        description: 'Hver runde afslører tre hints fra forskellige kategorier, alle peger på ét år.',
       },
       {
         title: 'Tidslinjeslider',
@@ -49,7 +49,7 @@ export default {
       },
       {
         title: 'Ingen konti, ingen reklamer',
-        description: 'Ren trivia-fornøjelse uden distraktioner. Download og spil med det samme—inanitæller eller reklamering.',
+        description: 'Ren trivia-fornøjelse uden distraktioner. Download og spil med det samme, ingen oprettelser eller reklamer.',
       },
     ],
   },

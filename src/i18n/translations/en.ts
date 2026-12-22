@@ -5,7 +5,7 @@ export default {
   },
   hero: {
     tagline: '3 hints. 1 year. Closest wins.',
-    description: 'Test your historical instincts. Three hints appear—one per category—all pointing to the same year. Swipe the timeline slider and lock in your guess.',
+    description: 'Test your historical instincts. Three hints appear, one per category, all pointing to the same year. Swipe the timeline slider and lock in your guess.',
     ctaNote: 'Coming soon to iPhone and iPad',
   },
   appPreview: {
@@ -16,7 +16,7 @@ export default {
     features: [
       {
         title: 'Three Mystery Hints',
-        description: 'Each round reveals three hints from different categories—history, music, sports, pop culture—all pointing to one year.',
+        description: 'Each round reveals three hints from different categories, all pointing to one year.',
       },
       {
         title: 'Timeline Slider',
@@ -49,7 +49,7 @@ export default {
       },
       {
         title: 'No Accounts, No Ads',
-        description: 'Pure trivia fun without distractions. Download and play immediately—no sign-ups or advertising.',
+        description: 'Pure trivia fun without distractions. Download and play immediately, no sign-ups or advertising.',
       },
     ],
   },
