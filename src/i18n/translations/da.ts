@@ -1,72 +1,71 @@
-// TODO: Translate to da
 export default {
   meta: {
-    title: 'TODO_da: GuessWhen - Year Guessing Party Quiz Game',
-    description: 'TODO_da: 3 hints. 1 year. Closest wins. The social trivia game for game nights, birthdays, and parties.',
+    title: 'GuessWhen - Årsgætning partquizspil',
+    description: '3 hints. 1 år. Nærmest vinder. Det sociale trivia-spil til spilled aftner, fødselsdage og fester.',
   },
   hero: {
-    tagline: 'TODO_da: 3 hints. 1 year. Closest wins.',
-    description: 'TODO_da: Test your historical instincts. Three hints appear—one per category—all pointing to the same year. Swipe the timeline slider and lock in your guess.',
-    ctaNote: 'TODO_da: Available on the App Store',
+    tagline: '3 hints. 1 år. Nærmest vinder.',
+    description: 'Test dine historiske instinkter. Tre hints vises—one per kategori—alle peger på det samme år. Swipe tidslinjekontrollen og lås dit gæt.',
+    ctaNote: 'Kommer snart',
   },
   appPreview: {
-    alt: 'TODO_da: GuessWhen app interface showing the dark neon design with violet accents',
+    alt: 'GuessWhen app interface med mørkt neon-design og lilla accenter',
   },
   howToPlay: {
-    title: 'TODO_da: How to Play',
+    title: 'Sådan spiller du',
     features: [
       {
-        title: 'TODO_da: Three Mystery Hints',
-        description: 'TODO_da: Each round reveals three hints from different categories—history, music, sports, pop culture—all pointing to one year.',
+        title: 'Tre mysteriöse hints',
+        description: 'Hver runde afslører tre hints fra forskellige kategorier—historie, musik, sport, popkultur—alle peger på ét år.',
       },
       {
-        title: 'TODO_da: Timeline Slider',
-        description: 'TODO_da: Drag the horizontal timeline to your best guess. Use +/- buttons for precise years or lock in your answer.',
+        title: 'Tidslinjeslider',
+        description: 'Træk den vandrette tidslinje til dit bedste gæt. Brug +/- knapper til præcise år eller lås dit svar.',
       },
       {
-        title: 'TODO_da: Local Multiplayer',
-        description: 'TODO_da: Play with friends and family on one device. Perfect for game nights, birthdays, and dinner parties.',
+        title: 'Lokal multiplayer',
+        description: 'Spil med venner og familie på én enhed. Perfekt til spilled aftner, fødselsdage og middagfester.',
       },
       {
-        title: 'TODO_da: Play Offline',
-        description: 'TODO_da: No internet required. Choose from different country hint pools and enjoy trivia anywhere.',
+        title: 'Spil offline',
+        description: 'Ingen internet krævet. Vælg mellem forskellige lande hint pools og nyd trivia overalt.',
       },
     ],
   },
   features: {
-    title: 'TODO_da: Features',
+    title: 'Funktioner',
     items: [
       {
-        title: 'TODO_da: Progressive Reveals',
-        description: 'TODO_da: Start with one hint, unlock more for easier rounds. Strategic hint reveal adds depth to gameplay.',
+        title: 'Progressive afsløringer',
+        description: 'Start med ét hint, lås op flere for lettere runder. Strategisk hint afsløring tilføjer dybde til gameplay.',
       },
       {
-        title: 'TODO_da: Share Your Results',
-        description: 'TODO_da: Track your performance and share results with friends. See how close you got to the right year.',
+        title: 'Del dine resultater',
+        description: 'Hold styr på din præstation og del resultater med venner. Se hvor tæt du kom på det rigtige år.',
       },
       {
-        title: 'TODO_da: Multiple Language Pools',
-        description: 'TODO_da: Danish and Global hint pools at launch, with more country pools coming. Trivia for everyone.',
+        title: 'Flersprogede hint pools',
+        description: 'Dansk og Global hint pools ved lancering, med flere lande pools på vej. Trivia til alle.',
       },
       {
-        title: 'TODO_da: No Accounts, No Ads',
-        description: 'TODO_da: Pure trivia fun without distractions. Download and play immediately—no sign-ups or advertising.',
+        title: 'Ingen konti, ingen reklamer',
+        description: 'Ren trivia-fornøjelse uden distraktioner. Download og spil med det samme—inanitæller eller reklamering.',
       },
     ],
   },
   perfectFor: {
-    title: 'TODO_da: Perfect For',
+    title: 'Perfekt til',
     items: [
-      'Game nights with friends',
-      'Birthday parties',
-      'Dinner gatherings',
-      'Family trivia',
-      'Trivia lovers and history buffs',
-      'Quiet evenings solo',
+      'Spilled aftner med venner',
+      'Fødselsdagsfester',
+      'Middagsselskaber',
+      'Familie trivia',
+      'Trivia-elskere og historikere',
+      'Rolige aftener alene',
     ],
   },
   finalCta: {
-    title: 'TODO_da: Ready to Test Your Instincts?',
-    description: 'TODO_da: Download GuessWhen and see how close you can get.',
+    title: 'Klar til at teste dine instinkter?',
+    description: 'Se hvor tæt du kan komme på GuessWhen.',
   },
 };

@@ -2,54 +2,72 @@
 import { languages, defaultLocale } from '../i18n/config';
 
 const { locale = defaultLocale } = Astro.props;
+const basePath = import.meta.env.BASE_URL.endsWith('/') 
+  ? import.meta.env.BASE_URL 
+  : import.meta.env.BASE_URL + '/';
 ---
 
-<div class="language-switcher">
-  <select onchange="(e) => window.location.href = e.target.value" value={locale}>
+<nav class="language-switcher" aria-label="Language selection">
+  <ul class="language-list">
     {Object.entries(languages).map(([code, info]) => (
-      <option value={`/${code === defaultLocale ? '' : code + '/'}`} selected={code === locale}>
-        {info.nativeName}
-      </option>
+      <li>
+        <a 
+          href={`${basePath}${code === defaultLocale ? '' : code + '/'}`} 
+          hreflang={code}
+          lang={code}
+          aria-current={code === locale ? 'page' : undefined}
+        >
+          {info.nativeName}
+        </a>
+      </li>
     ))}
-  </select>
-</div>
+  </ul>
+</nav>
 
 <style>
   .language-switcher {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    z-index: 100;
+    margin: 1rem 0;
   }
 
-  select {
+  .language-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .language-list a {
+    display: inline-block;
     background: var(--card);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 0.5rem 1rem;
     font-size: 0.875rem;
-    cursor: pointer;
+    text-decoration: none;
     transition: all 0.2s ease;
   }
 
-  select:hover {
+  .language-list a:hover {
     border-color: var(--violet);
+    text-decoration: none;
   }
 
-  select:focus {
-    outline: none;
-    border-color: var(--violet-light);
-    box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2);
+  .language-list a:focus-visible {
+    outline: 2px solid var(--violet-light);
+    outline-offset: 2px;
+  }
+
+  .language-list a[aria-current="page"] {
+    background: var(--violet);
+    border-color: var(--violet);
+    color: var(--text);
   }
 
   @media (max-width: 768px) {
-    .language-switcher {
-      top: 0.5rem;
-      right: 0.5rem;
-    }
-
-    select {
+    .language-list a {
       padding: 0.375rem 0.75rem;
       font-size: 0.75rem;
     }
