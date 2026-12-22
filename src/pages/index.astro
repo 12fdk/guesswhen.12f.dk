@@ -1,0 +1,22 @@
+---
+// Redirect to the default locale
+const { defaultLocale } = await import('../i18n/config');
+const basePath = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<script>
+			window.location.href = `${import.meta.env.BASE_URL}${defaultLocale}/`;
+		</script>
+		<noscript>
+			<meta http-equiv="refresh" content={`0;url=${import.meta.env.BASE_URL}${defaultLocale}/`}>
+		</noscript>
+		<link rel="canonical" href={`${import.meta.env.SITE}${import.meta.env.BASE_URL}${defaultLocale}/`} />
+	</head>
+	<body>
+		<p>Redirecting to <a href={`${basePath}${defaultLocale}/`}>GuessWhen</a>...</p>
+	</body>
+</html>
