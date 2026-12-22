@@ -30,8 +30,8 @@ const { locales } = await import('../i18n/config');
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content={canonical || "https://guesswhen.12f.dk"} />
-		<meta property="og:image" content="https://guesswhen.12f.dk/app-icon.png" />
+		<meta property="og:url" content={canonical || `${import.meta.env.SITE}${import.meta.env.BASE_URL}`} />
+		<meta property="og:image" content={`${import.meta.env.SITE}${import.meta.env.BASE_URL}app-icon.png`} />
 		
 		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
@@ -39,9 +39,9 @@ const { locales } = await import('../i18n/config');
 		<meta name="twitter:description" content={description} />
 		
 		<!-- Hreflang tags for SEO -->
-		<link rel="alternate" hreflang="x-default" href={Astro.site?.href || "https://guesswhen.12f.dk/"} />
+		<link rel="alternate" hreflang="x-default" href={`${import.meta.env.SITE}${import.meta.env.BASE_URL}`} />
 		{locales.map(lang => (
-			<link rel="alternate" hreflang={lang} href={`${Astro.site?.href || "https://guesswhen.12f.dk/"}${lang === defaultLocale ? '' : lang + '/'}`} />
+			<link rel="alternate" hreflang={lang} href={`${import.meta.env.SITE}${import.meta.env.BASE_URL}${lang === defaultLocale ? '' : lang + '/'}`} />
 		))}
 		
 		<style is:global>
