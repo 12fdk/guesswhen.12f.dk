@@ -41,7 +41,7 @@ const { locales } = await import('../i18n/config');
 		<!-- Hreflang tags for SEO -->
 		<link rel="alternate" hreflang="x-default" href={`${import.meta.env.SITE}${import.meta.env.BASE_URL}`} />
 		{locales.map(lang => (
-			<link rel="alternate" hreflang={lang} href={`${import.meta.env.SITE}${import.meta.env.BASE_URL}${lang === defaultLocale ? '' : lang + '/'}`} />
+			<link rel="alternate" hreflang={lang} href={`${import.meta.env.SITE}${import.meta.env.BASE_URL}${lang}/`} />
 		))}
 		
 		<style is:global>
