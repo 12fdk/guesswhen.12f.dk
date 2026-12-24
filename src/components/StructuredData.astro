@@ -1,0 +1,68 @@
+---
+interface Props {
+  locale: string;
+  page: 'home' | 'game-night' | 'birthday' | 'family' | 'support' | 'privacy';
+}
+
+const { locale, page } = Astro.props;
+const basePath = import.meta.env.BASE_URL.endsWith('/') 
+  ? import.meta.env.BASE_URL 
+  : import.meta.env.BASE_URL + '/';
+const siteUrl = import.meta.env.SITE;
+
+const gameSchema = {
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "GuessWhen",
+  "alternateName": "WHEN?",
+  "description": "3 hints. 1 year. Closest wins. The social trivia game for game nights, birthdays, and parties.",
+  "url": `${siteUrl}${locale}/`,
+  "applicationCategory": "Game",
+  "operatingSystem": "iOS",
+  "genre": ["Trivia", "Party Game", "Educational"],
+  "inLanguage": locale,
+  "publisher": {
+    "@type": "Organization",
+    "name": "12F.dk",
+    "url": "https://12f.dk"
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is GuessWhen available now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GuessWhen is currently in beta testing through TestFlight. We're preparing for App Store release soon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many players can play?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GuessWhen is designed for local multiplayer on one device. You can play with 2 or more players taking turns guessing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, GuessWhen works entirely offline. No internet connection is required during gameplay."
+      }
+    }
+  ]
+};
+
+let schema = gameSchema;
+if (page === 'support') {
+  schema = faqSchema;
+}
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

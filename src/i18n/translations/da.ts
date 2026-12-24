@@ -1,7 +1,7 @@
 export default {
   meta: {
     title: 'GuessWhen - Årsgætning partquizspil',
-    description: '3 hints. 1 år. Nærmest vinder. Det sociale trivia-spil til spilled aftner, fødselsdage og fester.',
+    description: '3 hints. 1 år. Nærmest vinder. Det sociale trivia-spil til spilaftener, fødselsdage og fester.',
   },
   hero: {
     tagline: '3 hints. 1 år. Nærmest vinder.',
@@ -16,7 +16,7 @@ export default {
     useCaseIntro: 'Opdag hvordan GuessWhen passer til din næste sammenkomst:',
     features: [
       {
-        title: 'Tre mysteriöse hints',
+        title: 'Tre mystiske hints',
         description: 'Hver runde afslører tre hints fra forskellige kategorier, alle peger på ét år.',
       },
       {
@@ -25,7 +25,7 @@ export default {
       },
       {
         title: 'Lokal multiplayer',
-        description: 'Spil med venner og familie på én enhed. Perfekt til spilled aftner, fødselsdage og middagfester.',
+        description: 'Spil med venner og familie på én enhed. Perfekt til spilaftener, fødselsdage og middagfester.',
       },
       {
         title: 'Spil offline',
@@ -71,14 +71,14 @@ export default {
   },
   gameNightPage: {
     meta: {
-      title: 'Spillqaften - Partquizspil til venner | GuessWhen',
-      description: 'Bedste spillqaften-trivia til venner. Offline partquiz med historiske hints, tidslinjegætning og lokal multiplayer. Perfekt til ugentlige spilled aftner.',
+      title: 'Spillaften - Partquizspil til venner | GuessWhen',
+      description: 'Bedste spillaften-trivia til venner. Offline partquiz med historiske hints, tidslinjegætning og lokal multiplayer. Perfekt til ugentlige spilaftener.',
     },
-    title: 'Spillqaften-trivia der får alle til at snakke',
-    lead: 'Forvandl din ugentlige spilled aften med GuessWhen, det offline trivia-spil designet til venner der elsker historie, strategi og tætte kampe.',
-    whyTitle: 'Hvorfor GuessWhen Virker til Spillqaften',
-    whyText: 'Spilled aftner kræver spil der tracerer alle ind, holder farten oppe og belønner både viden og intuition. GuessWhen leverer alle tre: tre mystiske hints peger på ét år, og spillere bruger tidslinjekontrollen til at låse deres bedste gæt. Ingen konti, ingen reklamer, ingen opsætningstid — bare give én enhed videre og spil.',
-    howTitle: 'Sådan Virker Spillqaften med GuessWhen',
+    title: 'Spillaften-trivia der får alle til at snakke',
+    lead: 'Forvandl din ugentlige spil-aften med GuessWhen, det offline trivia-spil designet til venner der elsker historie, strategi og tætte kampe.',
+    whyTitle: 'Hvorfor GuessWhen Virker til Spillaften',
+    whyText: 'Spilaftener kræver spil der tracerer alle ind, holder farten oppe og belønner både viden og intuition. GuessWhen leverer alle tre: tre mystiske hints peger på ét år, og spillere bruger tidslinjekontrollen til at låse deres bedste gæt. Ingen konti, ingen reklamer, ingen opsætningstid — bare giv én enhed videre og spil.',
+    howTitle: 'Sådan Virker Spillaften med GuessWhen',
     howSteps: [
       {
         title: 'Giv Én Enhed Videre',
@@ -97,7 +97,7 @@ export default {
         description: 'Efter hver runde, se hvor tæt du kom. Del resultater med venner, sammenlign point, og diskuter om det år virkelig var 1969 eller 1971.',
       },
     ],
-    tipsTitle: 'Tips til Gode Spillqafter',
+    tipsTitle: 'Tips til Gode Spilaftener',
     tips: [
       'Start med Global hints for blandede grupper, skift til Dansk for dansk-only runder',
       'Brug progressive hints (ét hint først, lås op flere) for at gøre runder lettere for begynder',
@@ -106,7 +106,7 @@ export default {
       'Del dine resultater efter spillet for at holde samtalen i gang',
     ],
     cta: {
-      title: 'Klar til Din Næste Spillqaften?',
+      title: 'Klar til Din Næste Spillaften?',
       description: 'Download GuessWhen og bring trivia til din næste sammenkomst. Virker offline, spiller på én enhed, gratis når den lancerer.',
     },
     relatedTitle: 'Flere Måder at Spille',
@@ -122,13 +122,13 @@ export default {
       description: 'Gør din fødselsdagsfest uforglemmelig med GuessWhen trivia. Offline partspil med historiske hints, tidslinjegætning og multiplayer sjov for alle aldre.',
     },
     title: 'Fødselsdagsfester Trivia for Alle Aldre',
-    lead: 'Gå glip af det akavede partsplil. GuessWhen bringer øjeblikkelig sjov til fødselsdagsfester med trivia som alle kan spille, uanset alder eller baggrund.',
+    lead: 'Gå glip af det akavede partspil. GuessWhen bringer øjeblikkelig sjov til fødselsdagsfester med trivia som alle kan spille, uanset alder eller baggrund.',
     whyTitle: 'Hvorfor Fødselsdagsfester Elsker GuessWhen',
     whyText: 'Fødselsdagsfester samler folk der ikke altid kender hinanden — børn og bedsteforældre, kollegaer og venner fra forskellige kredse. GuessWhen nivellerer banen: ingen specialviden nødvendig, bare historiske instinkter og lidt held. Tidslinjekontrollen gør det visuelt og intuitivt, mens tre-hint formatet holder runderne hurtige og engagerende.',
     howTitle: 'Sådan Virker Fødselsdagsfester Spil',
     howSteps: [
       {
-        title: 'Sæt Op på Second',
+        title: 'Sæt Op på et Sekund',
         description: 'Én enhed, ingen konti, ingen downloads for gæster. Giv iPhone eller iPad til fødselsdagsgæsten og start med at gætte. Virker offline, så ingen WiFi-bekymringer.',
       },
       {
@@ -164,15 +164,15 @@ export default {
       title: 'Familie Trivia Spil - Offline Quiz for Alle Aldre | GuessWhen',
       description: 'Familie-venligt trivia-spil med historiske hints og tidslinjegætning. Spil sammen offline, ingen konti nødvendige. Perfekt til familiesammenkomster og roadtrips.',
     },
-    title: 'Familie Trivia der Brobro Generations',
+    title: 'Familie Trivia der Bygger Broer på TVs Generationer',
     lead: 'Bring bedsteforældre, forældre og børn sammen med GuessWhen — familie trivia-spillet der belønner livserfaring og nysgerrighed, ikke bare bogviden.',
     whyTitle: 'Hvorfor Familier Spiller GuessWhen Sammen',
-    whyText: 'Familiesammenkomster kæmper ofte med skærmtid eller generationelle huller. GuessWhen løser begge: det er offline (ingen skærme der konkurrerer med conversation) og det belønner den viden bedsteforældre har og børn er nysgerrige på at lære. Tre-hint formatet virker for 8-årige og 80-årige lige så godt, og tidslinjekontrollen gør gætning visually og intuitiv.',
+    whyText: 'Familiesammenkomster kæmper ofte med skærmtid eller generationelle huller. GuessWhen løser begge: det er offline (ingen skærme der konkurrerer med snakken) og det belønner den viden bedsteforældre har og børn er nysgerrige på at lære. Tre-hint formatet virker for 8-årige og 80-årige lige så godt, og tidslinjekontrollen gør gætning visuel og intuitiv.',
     howTitle: 'Sådan Virker Familie Trivia Sessioner',
     howSteps: [
       {
         title: 'Én Enhed, Alle Aldre',
-        description: 'Giv én iPhone eller iPad videre omkring family-bordet. Ingen konti, ingen individuelle telefoner, ingen app stores under dinner. Bare giv den videre og spil.',
+        description: 'Giv én iPhone eller iPad videre omkring familie-bordet. Ingen konti, ingen individuelle telefoner, ingen app stores under middag. Bare giv den videre og spil.',
       },
       {
         title: 'Lær Mens Du Spiller',
@@ -180,15 +180,15 @@ export default {
       },
       {
         title: 'Road Trip Klar',
-        description: 'Virker fuldstændig offline, så det er perfekt til køreture, hytter, eller hvor som helst WiFi er spotty. Download én gang, spil overalt.',
+        description: 'Virker fuldstændig offline, så det er perfekt til køreture, hytter, eller hvor som helst WiFi er upålideligt. Download én gang, spil overalt.',
       },
     ],
-    tipsTitle: 'Tips til Familie Spilled Aftener',
+    tipsTitle: 'Tips til Familie Spil-aftener',
     tips: [
       'Bland hint pools — Dansk for dansk familiehistorie, Global for verdensbegivenheder',
       'Brug én-hint runder for unge børn, tre-hint runder for voksne',
       'Hold sessioner til 4-6 runder — familie opmærksomhedsspænd varierer',
-      'Lad børn bruge +/- knapper til at practice tal-sans',
+      'Lad børn bruge +/- knapper til at træne tal-sans',
       'Del resultater til sidst — se hvem der er familie trivia-mesteren',
     ],
     cta: {

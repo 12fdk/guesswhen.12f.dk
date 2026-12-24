@@ -1,6 +1,5 @@
 ---
 import TimelineVisual from './TimelineVisual.astro';
-import Logo from './Logo.astro';
 import AppStoreBadge from './AppStoreBadge.astro';
 
 interface Props {
@@ -21,7 +20,7 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
 <section class="hero">
   <div class="hero-grid">
     <div class="hero-content">
-      <Logo />
+      <h1 class="logo"><span class="when">WHEN</span><span class="question">?</span></h1>
       <p class="tagline">{tagline}</p>
       <p class="description">{description}</p>
       <div class="cta-section">
@@ -62,6 +61,22 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+  }
+
+  .logo {
+    font-size: 4rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-align: left;
+    margin-bottom: 1rem;
+  }
+  
+  .when {
+    color: var(--text);
+  }
+  
+  .question {
+    color: var(--violet);
   }
 
   .tagline {
@@ -112,6 +127,10 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
       order: -1;
     }
 
+    .logo {
+      font-size: 3rem;
+    }
+
     .tagline {
       font-size: 1.75rem;
     }
@@ -120,6 +139,10 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
   @media (max-width: 768px) {
     .hero {
       padding: 3rem 1rem;
+    }
+
+    .logo {
+      font-size: 2.5rem;
     }
 
     .tagline {

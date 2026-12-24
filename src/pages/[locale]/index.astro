@@ -26,9 +26,15 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
   : import.meta.env.BASE_URL + '/';
 ---
 
-<Layout title={t.meta.title} description={t.meta.description} locale={actualLocale}>
+<Layout 
+  title={t.meta.title} 
+  description={t.meta.description} 
+  locale={actualLocale}
+  page="home"
+  canonical={`https://guesswhen.12f.dk/${actualLocale}/`}
+>
   <main dir={langInfo.dir}>
-    <LanguageSwitcher locale={actualLocale} />
+    <LanguageSwitcher locale={actualLocale} currentPath="" />
     
     <Hero 
       tagline={t.hero.tagline}

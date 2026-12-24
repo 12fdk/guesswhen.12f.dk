@@ -22,10 +22,11 @@ const langInfo = getLanguageInfo(actualLocale);
   title={t.familyPage.meta.title} 
   description={t.familyPage.meta.description}
   locale={actualLocale}
+  page="family"
   canonical={`https://guesswhen.12f.dk/${actualLocale}/games/family/`}
 >
   <main dir={langInfo.dir}>
-    <LanguageSwitcher locale={actualLocale} />
+    <LanguageSwitcher locale={actualLocale} currentPath="games/family/" />
     
     <article class="content-page">
       <header class="page-header">

@@ -1,15 +1,17 @@
 ---
 import { getLanguageInfo, defaultLocale } from '../i18n/index';
 import Footer from '../components/Footer.astro';
+import StructuredData from '../components/StructuredData.astro';
 
 interface Props {
 	title: string;
 	description?: string;
 	locale?: string;
 	canonical?: string;
+	page?: 'home' | 'game-night' | 'birthday' | 'family' | 'support' | 'privacy';
 }
 
-const { title, description = "3 hints. 1 year. Closest wins. The social trivia game for game nights, birthdays, and parties.", locale = defaultLocale, canonical } = Astro.props;
+const { title, description = "3 hints. 1 year. Closest wins. The social trivia game for game nights, birthdays, and parties.", locale = defaultLocale, canonical, page = 'home' } = Astro.props;
 const langInfo = getLanguageInfo(locale);
 const { locales } = await import('../i18n/config');
 ---
@@ -43,6 +45,8 @@ const { locales } = await import('../i18n/config');
 		{locales.map(lang => (
 			<link rel="alternate" hreflang={lang} href={`${import.meta.env.SITE}${import.meta.env.BASE_URL}${lang}/`} />
 		))}
+		
+		<StructuredData locale={locale} page={page} />
 		
 		<style is:global>
 			:root {
