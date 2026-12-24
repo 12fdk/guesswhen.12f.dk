@@ -12,7 +12,7 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
     {Object.entries(languages).map(([code, info]) => (
       <li>
         <a 
-          href={`${basePath}${code === defaultLocale ? '' : code + '/'}}${currentPath}`} 
+          href={`${basePath}${code === defaultLocale ? '' : code + '/'}${currentPath}`} 
           hreflang={code}
           lang={code}
           aria-current={code === locale ? 'page' : undefined}
