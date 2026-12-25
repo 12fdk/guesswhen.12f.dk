@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { getTranslation, defaultLocale } from '../i18n/index';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getTranslation(locale).privacy;
+const path = locale === defaultLocale ? 'privacy/' : `${locale}/privacy/`;
+---
+
+<Layout
+  title={t.meta.title}
+  description={t.meta.description}
+  locale={locale}
+  page="privacy"
+  canonical={`https://guesswhen.12f.dk/${path}`}
+>
+  <main class="privacy">
+    <LanguageSwitcher locale={locale} currentPath="privacy/" />
+    <h1>{t.title}</h1>
+
+    {t.sections.map(section => (
+      <section>
+        <h2>{section.title}</h2>
+        {section.paragraphs.map(paragraph => <p set:html={paragraph} />)}
+      </section>
+    ))}
+
+    <section>
+      <h2>{t.contactTitle}</h2>
+      <p>{t.contactText} <a href="mailto:guesswhen@12f.dk">guesswhen@12f.dk</a>.</p>
+    </section>
+
+    <p class="last-updated">{t.lastUpdated}</p>
+  </main>
+</Layout>
+
+<style>
+  .privacy {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  .privacy h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    color: var(--text);
+  }
+
+  .privacy h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  .privacy p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .privacy a {
+    color: var(--violet-light);
+  }
+
+  .last-updated {
+    margin-top: 3rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  @media (max-width: 768px) {
+    .privacy {
+      padding: 2rem 1rem;
+    }
+
+    .privacy h1 {
+      font-size: 2rem;
+    }
+
+    .privacy h2 {
+      font-size: 1.25rem;
+    }
+  }
+</style>

@@ -2,8 +2,8 @@
 
 ## Brand Identity
 **Name**: WHEN? (GuessWhen)
-**Concept**: Year-guessing party quiz game
-**Tagline**: "3 hints. 1 year. Closest wins."
+**Concept**: Guess-the-year quiz for one player
+**Tagline**: "3 hints. 1 year. How close can you get?"
 **Positioning**: Social trivia game for game nights, birthdays, and parties
 
 ## Color Palette
@@ -56,8 +56,8 @@ Directly from the iOS app theme (GuessWhen/Views/Theme.swift):
 ## App Features to Highlight
 - Three-hint mystery format across categories
 - Timeline slider for guessing
-- Local multiplayer (2+ players, one device)
+- Single player, with Daily 10: the same ten rounds for everyone
 - Completely offline
 - Progressive hint reveal
 - Share results
-- Multiple country pools (Danish + Global)
+- Questions from one country or the whole world, in six languages

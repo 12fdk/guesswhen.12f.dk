@@ -1,15 +1,16 @@
 # GuessWhen Landing Page
 
-Landing page for GuessWhen - the year-guessing party quiz game.
+Landing page for GuessWhen - the guess-the-year quiz game.
 
 ## About
 
-**GuessWhen** is a social trivia game where players guess the year based on three hints from different categories (history, music, sports, pop culture). Perfect for game nights, birthdays, and parties.
+**GuessWhen** is a quiz for one player: guess the year from hints about history, music, film, sport and pop culture. The closer you are, the more points you get.
 
-- **Tagline**: 3 hints. 1 year. Closest wins.
+- **Tagline**: 3 hints. 1 year. How close can you get?
 - **Platform**: iOS (iPhone & iPad) - Currently in TestFlight beta
-- **Features**: Local multiplayer, offline play, progressive hints, Danish hint pool at launch
-- **Languages**: English, Spanish, Danish
+- **Features**: Daily 10, offline play, progressive hints, optional Game Center leaderboards
+- **Languages of the app**: Danish, English, Swedish, Norwegian, German, Spanish
+- **Languages of this site**: English, Spanish, Danish
 
 ## Tech Stack
 
@@ -55,9 +56,9 @@ See `design.md` for complete design documentation including:
 
 ## Language Support
 
-Currently supports 3 languages: English (default), Spanish, and Danish. Danish is the home market and matches the iOS app UI language.
+Currently supports 3 languages: English (default), Spanish, and Danish. The app also supports Swedish, Norwegian and German; the site does not have them yet.
 
-Additional languages (Swedish, Norwegian, German) will be added when the app supports those hint pools.
+The text of all pages, also support and privacy, is in `src/i18n/translations/`. Change all three languages together.
 
 ## App Development
 
