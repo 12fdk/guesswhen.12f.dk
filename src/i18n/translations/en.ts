@@ -10,6 +10,44 @@ export default {
   },
   appPreview: {
     alt: 'GuessWhen app interface showing the dark neon design with violet accents',
+    sectionTitle: 'The App',
+    screens: [
+      {
+        file: 'en-01_Guess.webp',
+        alt: 'The round screen: three hints from the same year, a timeline to drag and a button to lock your answer',
+        caption: ['Three hints. One year.', 'Each extra hint lowers your maximum'],
+      },
+      {
+        file: 'en-02_Reveal.webp',
+        alt: 'The reveal: the correct year next to your answer, with the years you were off',
+        caption: ['The closer you are, the more points', 'Can you hit the exact year?'],
+      },
+      {
+        file: 'en-03_Result.webp',
+        alt: 'The result screen: points per round and exact answers',
+        caption: ['Play at your own pace', '5, 10 or 20 rounds with no time limit'],
+      },
+      {
+        file: 'en-04_Daily.webp',
+        alt: 'The Daily 10 screen with the ten questions of the day and your streak',
+        caption: ['Daily 10', 'Ten questions a day. Keep your streak.'],
+      },
+      {
+        file: 'en-05_Leaderboard.webp',
+        alt: 'The Game Center leaderboard with your place and points',
+        caption: ['Climb the leaderboard', 'Compare your points in Game Center'],
+      },
+      {
+        file: 'en-06_Stats.webp',
+        alt: 'Your statistics: points, exact answers and your strongest decade',
+        caption: ['Find your strongest decade', 'Follow your points and exact answers'],
+      },
+      {
+        file: 'en-07_Start.webp',
+        alt: 'The start screen: play alone or Daily 10, choose rounds and themes',
+        caption: ['How well do you remember history?', 'Play offline, anywhere'],
+      },
+    ],
   },
   howToPlay: {
     title: 'How to Play',
