@@ -348,7 +348,7 @@ export default {
       {
         title: 'Denne nettsiden',
         paragraphs: [
-          'Denne nettsiden bruker ingen analyse eller informasjonskapsler. Den er hostet på GitHub Pages og levert gjennom Cloudflare. Disse selskapene behandler teknisk data, for eksempel IP-adressen din, for å levere og beskytte nettsiden. Les personvernsidene til <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> og <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.'
+          'Denne nettsiden bruker Umami, en åpen analysetjeneste som vi driver på serveren vår. Umami teller sidevisninger og besøk. Den registrerer siden, nettleseren, operativsystemet, landet og nettsiden som henviste deg. Den bruker ingen informasjonskapsler og lagrer ingenting som kan identifisere deg. Vi bruker tallene bare for å se hvordan nettsiden blir brukt. Den er hostet på GitHub Pages og levert gjennom Cloudflare. Disse selskapene behandler teknisk data, for eksempel IP-adressen din, for å levere og beskytte nettsiden. Les personvernsidene til <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> og <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.'
         ],
       }
     ],

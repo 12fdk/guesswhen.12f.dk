@@ -1,5 +1,6 @@
 ---
 import { languages, defaultLocale } from '../i18n/config';
+import UmamiEvent from './UmamiEvent.astro';
 
 const { locale = defaultLocale, currentPath = '' } = Astro.props;
 const basePath = import.meta.env.BASE_URL.endsWith('/') 
@@ -11,20 +12,26 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
   <ul class="language-list">
     {Object.entries(languages).map(([code, info]) => (
       <li>
-        <a 
-          href={`${basePath}${code === defaultLocale ? '' : code + '/'}${currentPath}`} 
-          hreflang={code}
-          lang={code}
-          aria-current={code === locale ? 'page' : undefined}
-        >
-          {info.nativeName}
-        </a>
+        <UmamiEvent event="language-switch" data={{ locale: code, from: locale }}>
+          <a 
+            href={`${basePath}${code === defaultLocale ? '' : code + '/'}${currentPath}`} 
+            hreflang={code}
+            lang={code}
+            aria-current={code === locale ? 'page' : undefined}
+          >
+            {info.nativeName}
+          </a>
+        </UmamiEvent>
       </li>
     ))}
   </ul>
 </nav>
 
 <style>
+  .umami-event {
+    display: contents;
+  }
+
   .language-switcher {
     margin: 1rem 0;
   }

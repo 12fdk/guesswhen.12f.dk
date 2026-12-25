@@ -1,4 +1,6 @@
 ---
+import UmamiEvent from './UmamiEvent.astro';
+
 interface Screen {
   file: string;
   alt: string;
@@ -19,27 +21,33 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
 <section class="app-screens" aria-label={sectionTitle}>
   <h2 class="screens-title">{sectionTitle}</h2>
   <div class="screens-strip" role="list">
-    {screens.map(screen => (
-      <figure class="screen" role="listitem">
-        <img
-          src={`${basePath}app-screens/${screen.file}`}
-          alt={screen.alt}
-          class="screen-image"
-          loading="lazy"
-          decoding="async"
-          width="1206"
-          height="2382"
-        />
-        <figcaption class="screen-caption">
-          <span class="caption-title">{screen.caption[0]}</span>
-          <span class="caption-text">{screen.caption[1]}</span>
-        </figcaption>
-      </figure>
+    {screens.map((screen, i) => (
+      <UmamiEvent event="screenshot-view" data={{ screen: screen.file, index: i + 1 }}>
+        <figure class="screen" role="listitem">
+          <img
+            src={`${basePath}app-screens/${screen.file}`}
+            alt={screen.alt}
+            class="screen-image"
+            loading="lazy"
+            decoding="async"
+            width="1206"
+            height="2382"
+          />
+          <figcaption class="screen-caption">
+            <span class="caption-title">{screen.caption[0]}</span>
+            <span class="caption-text">{screen.caption[1]}</span>
+          </figcaption>
+        </figure>
+      </UmamiEvent>
     ))}
   </div>
 </section>
 
 <style>
+  .umami-event {
+    display: contents;
+  }
+
   .app-screens {
     padding: 4rem 2rem;
     max-width: 1400px;

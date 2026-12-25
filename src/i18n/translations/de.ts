@@ -348,7 +348,7 @@ export default {
       {
         title: 'Diese Website',
         paragraphs: [
-          'Diese Website nutzt keine Analyse oder Cookies. Sie ist auf GitHub Pages gehostet und wird über Cloudflare ausgeliefert. Diese Unternehmen verarbeiten technische Daten, wie deine IP-Adresse, um die Website bereitzustellen und zu schützen. Lies die Datenschutzerklärungen von <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> und <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.'
+          'Diese Website nutzt Umami, einen Open-Source-Analyse-Dienst, den wir auf unserem eigenen Server betreiben. Umami zählt Seitenaufrufe und Besuche. Es erfasst die Seite, den Browser, das Betriebssystem, das Land und die verweisende Website. Es verwendet keine Cookies und speichert nichts, was dich identifiziert. Wir nutzen die Zahlen nur, um zu sehen, wie die Website genutzt wird. Sie ist auf GitHub Pages gehostet und wird über Cloudflare ausgeliefert. Diese Unternehmen verarbeiten technische Daten, wie deine IP-Adresse, um die Website bereitzustellen und zu schützen. Lies die Datenschutzerklärungen von <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> und <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.'
         ],
       }
     ],

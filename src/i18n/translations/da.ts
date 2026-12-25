@@ -349,7 +349,7 @@ export default {
       {
         title: 'Denne hjemmeside',
         paragraphs: [
-          'Denne hjemmeside bruger ikke analyse eller cookies. Den ligger på GitHub Pages og leveres gennem Cloudflare. Disse virksomheder behandler tekniske data, for eksempel din IP-adresse, for at levere og beskytte hjemmesiden. Læs privatlivspolitikken fra <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> og <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (på engelsk).',
+          'Denne hjemmesiden bruger Umami, en open-source analyse-tjeneste, som vi driver på vores egen server. Umami tæller sidevisninger og besøg. Den registrerer siden, browseren, styresystemet, landet og den henvisende hjemmeside. Den bruger ingen cookies og gemmer ingenting, der kan identificere dig. Vi bruger tallene kun til at se, hvordan hjemmesiden bruges. Den ligger på GitHub Pages og leveres gennem Cloudflare. Disse virksomheder behandler tekniske data, for eksempel din IP-adresse, for at levere og beskytte hjemmesiden. Læs privatlivspolitikken fra <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> og <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (på engelsk).',
         ],
       },
     ],

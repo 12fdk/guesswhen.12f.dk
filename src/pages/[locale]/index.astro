@@ -5,6 +5,7 @@ import FeatureItem from '../../components/FeatureItem.astro';
 import OccasionGrid from '../../components/OccasionGrid.astro';
 import AppStoreBadge from '../../components/AppStoreBadge.astro';
 import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
+import UmamiEvent from '../../components/UmamiEvent.astro';
 import { getTranslation, getLanguageInfo, defaultLocale, locales } from '../../i18n/index';
 import { Question, Trophy, CalendarCheck, WifiSlash, Eye, ShareNetwork, Globe, ShieldCheck } from '@phosphor-icons/react';
 
@@ -63,9 +64,15 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
         <div class="use-case-links">
           <p class="use-case-intro">{t.howToPlay.useCaseIntro}</p>
           <nav class="use-case-nav">
-            <a href={`/${actualLocale}/games/game-night/`} class="use-case-link">{t.gameNightPage.title}</a>
-            <a href={`/${actualLocale}/games/birthday/`} class="use-case-link">{t.birthdayPage.title}</a>
-            <a href={`/${actualLocale}/games/family/`} class="use-case-link">{t.familyPage.title}</a>
+            <UmamiEvent event="use-case-click" data={{ locale: actualLocale, target: 'game-night' }}>
+              <a href={`/${actualLocale}/games/game-night/`} class="use-case-link">{t.gameNightPage.title}</a>
+            </UmamiEvent>
+            <UmamiEvent event="use-case-click" data={{ locale: actualLocale, target: 'birthday' }}>
+              <a href={`/${actualLocale}/games/birthday/`} class="use-case-link">{t.birthdayPage.title}</a>
+            </UmamiEvent>
+            <UmamiEvent event="use-case-click" data={{ locale: actualLocale, target: 'family' }}>
+              <a href={`/${actualLocale}/games/family/`} class="use-case-link">{t.familyPage.title}</a>
+            </UmamiEvent>
           </nav>
         </div>
       </div>
@@ -200,6 +207,10 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
     flex-wrap: wrap;
     justify-content: center;
     gap: 1rem;
+  }
+
+  .use-case-nav .umami-event {
+    display: contents;
   }
 
   .use-case-link {

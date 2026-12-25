@@ -1,0 +1,22 @@
+---
+// Umami custom-event helper.
+// Umami sends an event when a click lands on an element with `data-umami-event`.
+// Extra data travels as `data-umami-event-*` attributes on the same element.
+// The tracker script is loaded in Layout.astro with defer.
+interface Props {
+  event: string;
+  // extra attributes to send with the event, e.g. { locale: 'en', source: 'hero' }
+  data?: Record<string, string | number>;
+  // extra CSS classes so this can wrap any node without changing layout
+  class?: string;
+}
+
+const { event, data = {}, class: extraClass } = Astro.props;
+const classes = ['umami-event', extraClass].filter(Boolean).join(' ');
+---
+
+<span class={classes} data-umami-event={event} {...Object.fromEntries(
+  Object.entries(data).map(([key, value]) => [`data-umami-event-${key}`, String(value)])
+)}>
+  <slot />
+</span>

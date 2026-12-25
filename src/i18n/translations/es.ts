@@ -349,7 +349,7 @@ export default {
       {
         title: 'Este sitio web',
         paragraphs: [
-          'Este sitio web no usa análisis de uso ni cookies. Está alojado en GitHub Pages y se entrega a través de Cloudflare. Estas empresas tratan datos técnicos, como tu dirección IP, para entregar y proteger el sitio web. Lee las políticas de privacidad de <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> y <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (en inglés).',
+          'Este sitio web usa Umami, un servicio de análisis de código abierto que alojamos en nuestro propio servidor. Umami cuenta las páginas vistas y las visitas. Registra la página, el navegador, el sistema operativo, el país y el sitio que te remite. No usa cookies y no guarda nada que te identifique. Usamos los números solo para ver cómo se usa el sitio web. Está alojado en GitHub Pages y se entrega a través de Cloudflare. Estas empresas tratan datos técnicos, como tu dirección IP, para entregar y proteger el sitio web. Lee las políticas de privacidad de <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> y <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (en inglés).',
         ],
       },
     ],
