@@ -1,5 +1,9 @@
 ---
-import { getLanguageInfo, getTranslation, defaultLocale } from '../i18n/index';
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { getLanguageInfo, getTranslation, defaultLocale, locales, pageUrl } from '../i18n/index';
+import { getUi } from '../i18n/ui';
+import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StructuredData from '../components/StructuredData.astro';
 
@@ -9,118 +13,79 @@ interface Props {
 	locale?: string;
 	canonical?: string;
 	page?: 'home' | 'game-night' | 'birthday' | 'family' | 'support' | 'privacy';
+	/** The path after the language, such as `games/birthday/`. Used by the language links and hreflang. */
+	path?: string;
+	noindex?: boolean;
 }
 
-const { title, locale = defaultLocale, description = getTranslation(locale).meta.description, canonical, page = 'home' } = Astro.props;
+const { title, locale = defaultLocale, description = getTranslation(locale).meta.description, canonical, page = 'home', path = '', noindex = false } = Astro.props;
 const langInfo = getLanguageInfo(locale);
-const { locales } = await import('../i18n/config');
+const site = import.meta.env.SITE;
+const urlFor = (lang: string) => site + pageUrl(lang, path);
 ---
 
 <!doctype html>
 <html lang={locale} dir={langInfo.dir}>
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#0E0B15" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/app-icon.png" />
 		<meta name="generator" content={Astro.generator} />
-		
+		<Font cssVariable="--font-rubik" preload />
+
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		{noindex && <meta name="robots" content="noindex" />}
 		{canonical && <link rel="canonical" href={canonical} />}
-		
-		<!-- Open Graph -->
+
+		<meta property="og:site_name" content="GuessWhen" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content={canonical || `${import.meta.env.SITE}${import.meta.env.BASE_URL}`} />
-		<meta property="og:image" content={`${import.meta.env.SITE}${import.meta.env.BASE_URL}app-icon.png`} />
-		
-		<!-- Twitter -->
+		<meta property="og:url" content={canonical || `${site}/`} />
+		<meta property="og:image" content={`${site}/og/${locale}.jpg`} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content={description} />
-		
-		<!-- Hreflang tags for SEO -->
-		<link rel="alternate" hreflang="x-default" href={`${import.meta.env.SITE}${import.meta.env.BASE_URL}${locale}/`} />
-		{locales.map(lang => (
-			<link rel="alternate" hreflang={lang} href={`${import.meta.env.SITE}${import.meta.env.BASE_URL}${lang}/`} />
-		))}
-		
+
+		{!noindex && (
+			<Fragment>
+				<link rel="alternate" hreflang="x-default" href={urlFor(defaultLocale)} />
+				{locales.map(lang => <link rel="alternate" hreflang={lang} href={urlFor(lang)} />)}
+			</Fragment>
+		)}
+
 		<StructuredData locale={locale} page={page} />
-		
+
 		<!-- Umami analytics: pageviews and events -->
-		<script defer src="https://umami.robert-jensen.dk/script.js" data-website-id="68871d6f-2a65-487d-ba8f-7827245981bf" data-domains="guesswhen.12f.dk"></script>
-		
-		<style is:global>
-			:root {
-				--bg: #0E0B15;
-				--card: #16121F;
-				--border: #30263F;
-				--violet: #A855F7;
-				--violet-light: #D0A6FF;
-				--text-secondary: #A89BB8;
-				--text: #F8F6FA;
-			}
-			
-			* {
-				margin: 0;
-				padding: 0;
-				box-sizing: border-box;
-			}
-			
-			body {
-				font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-				background: var(--bg);
-				color: var(--text);
-				line-height: 1.6;
-				-webkit-font-smoothing: antialiased;
-			}
-			
-			a {
-				color: var(--violet-light);
-				text-decoration: none;
-			}
-			
-			a:hover {
-				text-decoration: underline;
-			}
-
-			*:focus-visible {
-				outline: 2px solid var(--violet-light);
-				outline-offset: 2px;
-			}
-			
-			/* RTL support */
-			[dir="rtl"] {
-				text-align: right;
-			}
-			
-			[dir="rtl"] .cta {
-				align-items: center;
-			}
-			
-			[dir="rtl"] .feature-grid {
-				direction: rtl;
-			}
-			
-			[dir="rtl"] .list {
-				direction: rtl;
-			}
-
-			@media (prefers-reduced-motion: reduce) {
-				*,
-				*::before,
-				*::after {
-					animation-duration: 0.01ms !important;
-					animation-iteration-count: 1 !important;
-					transition-duration: 0.01ms !important;
-					scroll-behavior: auto !important;
-				}
-			}
-		</style>
+		<script is:inline defer src="https://umami.robert-jensen.dk/script.js" data-website-id="68871d6f-2a65-487d-ba8f-7827245981bf" data-domains="guesswhen.12f.dk"></script>
 	</head>
 	<body>
-		<slot />
-		<Footer locale={locale} />
+		<a class="skip" href="#content">{getUi(locale).skip}</a>
+		<Header locale={locale} path={path} />
+		<main id="content">
+			<slot />
+		</main>
+		<Footer locale={locale} path={path} />
 	</body>
 </html>
+
+<style>
+	.skip {
+		position: absolute;
+		inset: 0.75rem auto auto 0.75rem;
+		z-index: 20;
+		padding: 0.75rem 1.25rem;
+		border-radius: var(--radius);
+		background: var(--text);
+		color: var(--bg);
+		font-weight: 600;
+		transform: translateY(-200%);
+	}
+
+	.skip:focus {
+		transform: none;
+	}
+</style>

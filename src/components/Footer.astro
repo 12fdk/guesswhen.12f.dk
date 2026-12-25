@@ -1,128 +1,109 @@
 ---
-import { languages, defaultLocale, getTranslation } from '../i18n/index';
+import logo from '../assets/art/logo.svg?url';
+import { languages, defaultLocale } from '../i18n/config';
+import { getTranslation, pageUrl } from '../i18n/index';
+import { getUi } from '../i18n/ui';
 
-const { locale = defaultLocale } = Astro.props;
+const { locale = defaultLocale, path = '' } = Astro.props;
+const t = getUi(locale);
+const text = getTranslation(locale);
+const home = `/${locale}/`;
 ---
 
-<footer class="footer">
-  <div class="footer-content">
-    <div class="footer-section">
-      <h3>GuessWhen</h3>
-      <p>{getTranslation(locale).hero.tagline}</p>
-    </div>
-
-    <div class="footer-section">
-      <h4>Links</h4>
-      <ul>
-        <li><a href={`${import.meta.env.BASE_URL}${locale === defaultLocale ? '' : locale + '/'}privacy/`}>Privacy</a></li>
-        <li><a href={`${import.meta.env.BASE_URL}${locale === defaultLocale ? '' : locale + '/'}support/`}>Support</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-section">
-      <h4>Languages</h4>
-      <ul class="language-links">
-        {Object.entries(languages).map(([code, info]) => (
-          <li>
-            <a 
-              href={`${import.meta.env.BASE_URL}${code === defaultLocale ? '' : code + '/'}`} 
-              hreflang={code}
-              lang={code}
-            >
-              {info.nativeName}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>&copy; {new Date().getFullYear()} 12F.dk. All rights reserved.</p>
-  </div>
+<footer>
+	<div class="wrap">
+		<div class="top">
+			<div>
+				<img src={logo} alt="GuessWhen" width="260" height="60" loading="lazy" />
+				<p>{text.hero.tagline}</p>
+			</div>
+			<ul class="links">
+				<li><a href={`${home}#how`}>{t.nav.how}</a></li>
+				<li><a href={`${home}#daily`}>{t.nav.daily}</a></li>
+				<li><a href={pageUrl(locale, 'support/')}>{t.nav.support}</a></li>
+				<li><a href={pageUrl(locale, 'privacy/')}>{t.nav.privacy}</a></li>
+			</ul>
+			<ul class="links">
+				<li><a href={`${home}games/game-night/`}>{text.gameNightPage.title}</a></li>
+				<li><a href={`${home}games/birthday/`}>{text.birthdayPage.title}</a></li>
+				<li><a href={`${home}games/family/`}>{text.familyPage.title}</a></li>
+			</ul>
+		</div>
+		<div class="bottom">
+			<p>{t.rights.replace('{year}', String(new Date().getFullYear()))}</p>
+			<ul class="langs" aria-label={t.language}>
+				{Object.entries(languages).map(([code, info]) => (
+					<li><a href={pageUrl(code, path)} hreflang={code} lang={code} aria-current={code === locale ? 'page' : undefined}>{info.nativeName}</a></li>
+				))}
+			</ul>
+		</div>
+	</div>
 </footer>
 
 <style>
-  .footer {
-    background: var(--card);
-    border-top: 1px solid var(--border);
-    margin-top: 4rem;
-    padding: 3rem 2rem 1.5rem;
-  }
+	footer {
+		padding-block: clamp(3.5rem, 7vw, 6rem) 2rem;
+		background: #0a0710;
+	}
 
-  .footer-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-bottom: 2rem;
-  }
+	.top {
+		display: grid;
+		grid-template-columns: 2fr 1fr 1.4fr;
+		gap: 2.5rem;
+	}
 
-  .footer-section h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 0.5rem;
-  }
+	p {
+		margin-top: 1rem;
+		color: var(--text-secondary);
+	}
 
-  .footer-section h4 {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 0.75rem;
-  }
+	ul {
+		list-style: none;
+	}
 
-  .footer-section p {
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-  }
+	.links a,
+	.langs a {
+		display: inline-block;
+		padding-block: 0.4rem;
+		color: var(--text);
+		text-decoration: none;
+	}
 
-  .footer-section ul {
-    list-style: none;
-  }
+	footer a:hover {
+		text-decoration: underline;
+	}
 
-  .footer-section ul li {
-    margin-bottom: 0.5rem;
-  }
+	.bottom {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.75rem 2rem;
+		margin-top: clamp(3rem, 6vw, 5rem);
+		font-size: 0.9375rem;
+	}
 
-  .footer-section a {
-    color: var(--violet-light);
-    text-decoration: none;
-    font-size: 0.875rem;
-  }
+	.bottom p {
+		margin: 0;
+	}
 
-  .footer-section a:hover {
-    text-decoration: underline;
-  }
+	.langs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.5rem;
+	}
 
-  .language-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
+	.langs a {
+		color: var(--text-secondary);
+	}
 
-  .footer-bottom {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
-    text-align: center;
-  }
+	.langs a[aria-current] {
+		color: var(--text);
+	}
 
-  .footer-bottom p {
-    color: var(--text-secondary);
-    font-size: 0.75rem;
-  }
-
-  @media (max-width: 768px) {
-    .footer {
-      padding: 2rem 1rem 1rem;
-    }
-
-    .footer-content {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-  }
+	@media (max-width: 52rem) {
+		.top {
+			grid-template-columns: 1fr;
+		}
+	}
 </style>

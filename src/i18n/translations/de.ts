@@ -1,7 +1,7 @@
 export default {
   meta: {
-    title: 'GuessWhen - Ratespiel, bei dem du das Jahr errät',
-    description: 'Drei Hinweise. Ein Jahr. Wie nah kommst du dran? Ein kostenloses Ratespiel über Geschichte, Musik, Film, Sport und Popkultur für iPhone und iPad.',
+    title: 'GuessWhen - Quiz, bei dem du das Jahr errätst',
+    description: 'Drei Hinweise. Ein Jahr. Wie nah kommst du dran? Ein kostenloses Quiz über Geschichte, Musik, Film, Sport und Popkultur für iPhone und iPad.',
   },
   hero: {
     tagline: '3 Hinweise. 1 Jahr. Wie nah kommst du dran?',
@@ -59,7 +59,7 @@ export default {
       },
       {
         title: 'Näher dran, mehr Punkte',
-        description: 'Ziehe die Zeitleiste zu deinem Tipp oder nutze die +-Tasten. Das genaue Jahr beim ersten Hinweis gibt die vollen 1.000 Punkte.',
+        description: 'Ziehe die Zeitleiste zu deinem Tipp oder nutze die Tasten + und -. Das genaue Jahr beim ersten Hinweis gibt die vollen 1.000 Punkte.',
       },
       {
         title: 'Daily 10',
