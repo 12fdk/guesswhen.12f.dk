@@ -10,6 +10,44 @@ export default {
   },
   appPreview: {
     alt: 'GuessWhen-appen med mørkt neondesign og lilla accenter',
+    sectionTitle: 'Appen',
+    screens: [
+      {
+        file: 'da-01_Guess.webp',
+        alt: 'Rundeskrærmen: tre hints fra det samme år, en tidslinje at trække i, og en knap til at låse dit svar',
+        caption: ['Tre hints. Ét år.', 'Hvert ekstra hint sænker dit maksimum'],
+      },
+      {
+        file: 'da-02_Reveal.webp',
+        alt: 'Afsløringen: det rigtige årstal ved siden af dit svar, med årene du var fra',
+        caption: ['Jo tættere på, jo flere point', 'Rammer du det rigtige år?'],
+      },
+      {
+        file: 'da-03_Result.webp',
+        alt: 'Resultatskærmen: point pr. runde og præcise svar',
+        caption: ['Spil i dit eget tempo', '5, 10 eller 20 runder uden tidsgrænse'],
+      },
+      {
+        file: 'da-04_Daily.webp',
+        alt: 'Daily 10-skærmen med de ti spørgsmål for dagen og din stime',
+        caption: ['Daily 10', 'Ti spørgsmål om dagen. Hold din stime.'],
+      },
+      {
+        file: 'da-05_Leaderboard.webp',
+        alt: 'Ranglisten fra Game Center med din plads og dine point',
+        caption: ['Kravl op ad ranglisten', 'Sammenlign dine point i Game Center'],
+      },
+      {
+        file: 'da-06_Stats.webp',
+        alt: 'Din statistik: point, præcise svar og dit stærkeste årti',
+        caption: ['Find dit stærkeste årti', 'Følg dine point og præcise svar'],
+      },
+      {
+        file: 'da-07_Start.webp',
+        alt: 'Startskærmen: spil alene eller Daily 10, vælg runder og temaer',
+        caption: ['Hvor godt husker du historien?', 'Spil offline, hvor som helst'],
+      },
+    ],
   },
   howToPlay: {
     title: 'Sådan spiller du',
@@ -311,7 +349,7 @@ export default {
       {
         title: 'Denne hjemmeside',
         paragraphs: [
-          'Denne hjemmeside bruger ikke analyse eller cookies. Den ligger på GitHub Pages og leveres gennem Cloudflare. Disse virksomheder behandler tekniske data, for eksempel din IP-adresse, for at levere og beskytte hjemmesiden. Læs privatlivspolitikken fra <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> og <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (på engelsk).',
+          'Denne hjemmesiden bruger Umami, en open-source analyse-tjeneste, som vi driver på vores egen server. Umami tæller sidevisninger og besøg. Den registrerer siden, browseren, styresystemet, landet og den henvisende hjemmeside. Den bruger ingen cookies og gemmer ingenting, der kan identificere dig. Vi bruger tallene kun til at se, hvordan hjemmesiden bruges. Den ligger på GitHub Pages og leveres gennem Cloudflare. Disse virksomheder behandler tekniske data, for eksempel din IP-adresse, for at levere og beskytte hjemmesiden. Læs privatlivspolitikken fra <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> og <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (på engelsk).',
         ],
       },
     ],

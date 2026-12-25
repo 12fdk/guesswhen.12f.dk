@@ -10,6 +10,44 @@ export default {
   },
   appPreview: {
     alt: 'Interfaz de la aplicación GuessWhen con diseño oscuro de neón y detalles en violeta',
+    sectionTitle: 'La aplicación',
+    screens: [
+      {
+        file: 'es-01_Guess.webp',
+        alt: 'La pantalla de ronda: tres pistas del mismo año, una línea de tiempo para arrastrar y un botón para fijar tu respuesta',
+        caption: ['Tres pistas. Un año.', 'Cada pista extra reduce tu máximo'],
+      },
+      {
+        file: 'es-02_Reveal.webp',
+        alt: 'La revelación: el año correcto junto a tu respuesta, con los años de error',
+        caption: ['Cuanto más cerca, más puntos', '¿Acertarás el año exacto?'],
+      },
+      {
+        file: 'es-03_Result.webp',
+        alt: 'La pantalla de resultado: puntos por ronda y respuestas exactas',
+        caption: ['Juega a tu ritmo', '5, 10 o 20 rondas sin límite de tiempo'],
+      },
+      {
+        file: 'es-04_Daily.webp',
+        alt: 'La pantalla de Daily 10 con las diez preguntas del día y tu racha',
+        caption: ['Daily 10', 'Diez preguntas al día. Mantén tu racha.'],
+      },
+      {
+        file: 'es-05_Leaderboard.webp',
+        alt: 'La clasificación de Game Center con tu puesto y tus puntos',
+        caption: ['Sube en la clasificación', 'Compara tus puntos en Game Center'],
+      },
+      {
+        file: 'es-06_Stats.webp',
+        alt: 'Tus estadísticas: puntos, respuestas exactas y tu mejor década',
+        caption: ['Descubre tu mejor década', 'Sigue tus puntos y respuestas exactas'],
+      },
+      {
+        file: 'es-07_Start.webp',
+        alt: 'La pantalla de inicio: juega en solitario o Daily 10, elige rondas y temas',
+        caption: ['¿Qué tal recuerdas la historia?', 'Juega sin conexión, donde quieras'],
+      },
+    ],
   },
   howToPlay: {
     title: 'Cómo se juega',
@@ -311,7 +349,7 @@ export default {
       {
         title: 'Este sitio web',
         paragraphs: [
-          'Este sitio web no usa análisis de uso ni cookies. Está alojado en GitHub Pages y se entrega a través de Cloudflare. Estas empresas tratan datos técnicos, como tu dirección IP, para entregar y proteger el sitio web. Lee las políticas de privacidad de <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> y <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (en inglés).',
+          'Este sitio web usa Umami, un servicio de análisis de código abierto que alojamos en nuestro propio servidor. Umami cuenta las páginas vistas y las visitas. Registra la página, el navegador, el sistema operativo, el país y el sitio que te remite. No usa cookies y no guarda nada que te identifique. Usamos los números solo para ver cómo se usa el sitio web. Está alojado en GitHub Pages y se entrega a través de Cloudflare. Estas empresas tratan datos técnicos, como tu dirección IP, para entregar y proteger el sitio web. Lee las políticas de privacidad de <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> y <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (en inglés).',
         ],
       },
     ],
