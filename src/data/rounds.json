@@ -1,0 +1,171 @@
+{
+  "rounds": [
+    {
+      "id": "W0036",
+      "year": 1997,
+      "hints": [
+        {
+          "category": "Teknologi",
+          "text": {
+            "en": "IBM’s computer Deep Blue defeats reigning world champion Garry Kasparov in a chess match.",
+            "es": "Deep Blue, el ordenador de IBM, derrota al campeón mundial vigente Garri Kaspárov en un encuentro de ajedrez.",
+            "da": "IBMs computer Deep Blue besejrer den regerende verdensmester Garry Kasparov i en skakmatch.",
+            "sv": "IBM:s dator Deep Blue besegrar den regerande världsmästaren Garri Kasparov i en schackmatch.",
+            "no": "IBMs datamaskin Deep Blue slår den regjerende verdensmesteren Garry Kasparov i en sjakkmatch.",
+            "de": "Der IBM-Computer Deep Blue besiegt den amtierenden Weltmeister Garri Kasparow in einem Schachwettkampf."
+          }
+        },
+        {
+          "category": "Litteratur",
+          "text": {
+            "en": "J.K. Rowling's first Harry Potter book, Harry Potter and the Philosopher's Stone, is published in the UK.",
+            "es": "Se publica en el Reino Unido el primer libro de Harry Potter de J. K. Rowling, La piedra filosofal.",
+            "da": "J.K. Rowlings første Harry Potter-bog, De Vises Sten, udkommer i Storbritannien.",
+            "sv": "J.K. Rowlings första Harry Potter-bok, De vises sten, ges ut i Storbritannien.",
+            "no": "J.K. Rowlings første Harry Potter-bok, De vises stein, utgis i Storbritannia.",
+            "de": "J.K. Rowlings erstes Harry-Potter-Buch, Harry Potter und der Stein der Weisen, erscheint in Großbritannien."
+          }
+        },
+        {
+          "category": "Film",
+          "text": {
+            "en": "Leonardo DiCaprio and Kate Winslet play Jack and Rose in James Cameron’s Titanic, which is released.",
+            "es": "Leonardo DiCaprio y Kate Winslet interpretan a Jack y Rose en Titanic, de James Cameron, que se estrena.",
+            "da": "Leonardo DiCaprio og Kate Winslet spiller Jack og Rose i James Camerons Titanic, der udkommer.",
+            "sv": "Leonardo DiCaprio och Kate Winslet spelar Jack och Rose i James Camerons Titanic, som har premiär.",
+            "no": "Leonardo DiCaprio og Kate Winslet spiller Jack og Rose i James Camerons Titanic, som kommer ut.",
+            "de": "Leonardo DiCaprio und Kate Winslet spielen Jack und Rose in James Camerons Titanic, der in die Kinos kommt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "WHEN-B104-06",
+      "year": 1977,
+      "hints": [
+        {
+          "category": "Rumfart",
+          "text": {
+            "en": "NASA launches the space probe Voyager 2 to study the outer planets.",
+            "es": "La NASA lanza la sonda espacial Voyager 2 para explorar los planetas exteriores.",
+            "da": "NASA opsender rumsonden Voyager 2, som skal undersøge de ydre planeter.",
+            "sv": "NASA skjuter upp rymdsonden Voyager 2, som ska utforska de yttre planeterna.",
+            "no": "NASA skyter opp romsonden Voyager 2, som skal undersøke de ytre planetene.",
+            "de": "Die NASA startet die Raumsonde Voyager 2 zur Erforschung der äußeren Planeten."
+          }
+        },
+        {
+          "category": "Musik",
+          "text": {
+            "en": "Fleetwood Mac, whose members include Stevie Nicks and Christine McVie, release the album Rumours.",
+            "es": "Fleetwood Mac, con Stevie Nicks y Christine McVie, entre otros, publica el álbum Rumours.",
+            "da": "Fleetwood Mac med blandt andre Stevie Nicks og Christine McVie udgiver albummet Rumours.",
+            "sv": "Fleetwood Mac med bland andra Stevie Nicks och Christine McVie ger ut albumet Rumours.",
+            "no": "Fleetwood Mac, med blant andre Stevie Nicks og Christine McVie, gir ut albumet Rumours.",
+            "de": "Fleetwood Mac, unter anderem mit Stevie Nicks und Christine McVie, veröffentlichen das Album Rumours."
+          }
+        },
+        {
+          "category": "Film",
+          "text": {
+            "en": "John Travolta plays the dancer Tony Manero in the film Saturday Night Fever, which is released.",
+            "es": "John Travolta interpreta al bailarín Tony Manero en Fiebre del sábado noche, que se estrena.",
+            "da": "John Travolta spiller danseren Tony Manero i filmen Saturday Night Fever, som udkommer.",
+            "sv": "John Travolta spelar dansaren Tony Manero i filmen Saturday Night Fever, som har premiär.",
+            "no": "John Travolta spiller danseren Tony Manero i filmen Saturday Night Fever, som kommer ut.",
+            "de": "John Travolta spielt den Tänzer Tony Manero in Saturday Night Fever, der in die Kinos kommt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "W0030",
+      "year": 1989,
+      "hints": [
+        {
+          "category": "Musik",
+          "text": {
+            "en": "Madonna releases her fourth studio album, Like a Prayer.",
+            "es": "Madonna publica su cuarto álbum de estudio, Like a Prayer.",
+            "da": "Madonna udgiver sit fjerde studiealbum Like a Prayer.",
+            "sv": "Madonna ger ut sitt fjärde studioalbum, Like a Prayer.",
+            "no": "Madonna gir ut sitt fjerde studioalbum, Like a Prayer.",
+            "de": "Madonna veröffentlicht ihr viertes Studioalbum Like a Prayer."
+          }
+        },
+        {
+          "category": "Film",
+          "text": {
+            "en": "Michael Keaton and Jack Nicholson star in Tim Burton’s Batman, which is released.",
+            "es": "Se estrena Batman, de Tim Burton, con Michael Keaton y Jack Nicholson.",
+            "da": "Michael Keaton og Jack Nicholson medvirker i Tim Burtons Batman, der udkommer.",
+            "sv": "Michael Keaton och Jack Nicholson medverkar i Tim Burtons Batman, som har premiär.",
+            "no": "Michael Keaton og Jack Nicholson medvirker i Tim Burtons Batman, som kommer ut.",
+            "de": "Michael Keaton und Jack Nicholson spielen in Tim Burtons Batman, der in die Kinos kommt."
+          }
+        },
+        {
+          "category": "Historie",
+          "text": {
+            "en": "The Berlin Wall falls.",
+            "es": "Cae el Muro de Berlín.",
+            "da": "Berlinmuren falder.",
+            "sv": "Berlinmuren faller.",
+            "no": "Berlinmuren faller.",
+            "de": "Die Berliner Mauer fällt."
+          }
+        }
+      ]
+    }
+  ],
+  "categories": {
+    "Teknologi": {
+      "en": "Technology",
+      "es": "Tecnología",
+      "da": "Teknologi",
+      "sv": "Teknik",
+      "no": "Teknologi",
+      "de": "Technologie"
+    },
+    "Litteratur": {
+      "en": "Literature",
+      "es": "Literatura",
+      "da": "Litteratur",
+      "sv": "Litteratur",
+      "no": "Litteratur",
+      "de": "Literatur"
+    },
+    "Film": {
+      "en": "Film",
+      "es": "Cine",
+      "da": "Film",
+      "sv": "Film",
+      "no": "Film",
+      "de": "Film"
+    },
+    "Rumfart": {
+      "en": "Space",
+      "es": "Espacio",
+      "da": "Rumfart",
+      "sv": "Rymdfart",
+      "no": "Romfart",
+      "de": "Raumfahrt"
+    },
+    "Musik": {
+      "en": "Music",
+      "es": "Música",
+      "da": "Musik",
+      "sv": "Musik",
+      "no": "Musikk",
+      "de": "Musik"
+    },
+    "Historie": {
+      "en": "History",
+      "es": "Historia",
+      "da": "Historie",
+      "sv": "Historia",
+      "no": "Historie",
+      "de": "Geschichte"
+    }
+  }
+}

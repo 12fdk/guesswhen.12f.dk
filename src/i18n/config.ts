@@ -9,3 +9,6 @@ export const languages = {
 
 export const defaultLocale = 'en';
 export const locales = Object.keys(languages);
+
+// Set to true when Apple has approved 1.0: all badges then link to the App Store.
+export const appIsLive = false;

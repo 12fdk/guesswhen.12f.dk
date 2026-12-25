@@ -1,0 +1,162 @@
+/* Tokens from the app's DESIGN.md. Do not add colours here that the app does not have. */
+:root {
+	--bg: #0e0b15;
+	--card: #16121f;
+	--border: #30263f;
+	--violet: #a855f7;
+	--violet-light: #d0a6ff;
+	--text-secondary: #a89bb8;
+	--text: #f8f6fa;
+	--cyan: #22d3ee;
+	--gold: #fbbf24;
+	/* mode gradients: one mode, one gradient */
+	--play: linear-gradient(120deg, #7c3aed, #c026d3);
+	--daily: linear-gradient(120deg, #1d4ed8, #0f766e);
+
+	--step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+	--step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+	--step-2: clamp(1.9rem, 1.4rem + 2.2vw, 3.5rem);
+	--step-3: clamp(2.3rem, 1.5rem + 3.6vw, 5rem);
+
+	--gutter: clamp(1.25rem, 4vw, 4rem);
+	--section: clamp(5.5rem, 11vw, 11rem);
+	--radius: 18px;
+	--radius-slab: 22px;
+	--ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--bg);
+	scroll-behavior: smooth;
+	scroll-padding-top: 5rem;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	font-family: var(--font-rubik);
+	font-size: var(--step-0);
+	line-height: 1.55;
+	color: var(--text);
+	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.05;
+	letter-spacing: -0.025em;
+	font-weight: 800;
+	text-wrap: balance;
+}
+
+h2 {
+	font-size: var(--step-2);
+}
+
+h3 {
+	font-size: var(--step-1);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+img {
+	height: auto;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+a {
+	color: var(--violet-light);
+	text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+	outline: 3px solid var(--violet-light);
+	outline-offset: 3px;
+	border-radius: 6px;
+}
+
+::selection {
+	background: var(--violet);
+	color: var(--text);
+}
+
+.wrap {
+	width: 100%;
+	max-width: 84rem;
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+/* The app's primary button. Set --button to the gradient of the mode. */
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 56px;
+	padding: 0.75rem 1.75rem;
+	border-radius: var(--radius-slab);
+	background: var(--button, var(--play));
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+	color: #fff;
+	font-weight: 700;
+	text-decoration: none;
+	transition: transform 0.25s var(--ease), filter 0.25s var(--ease);
+}
+
+.button:hover {
+	filter: brightness(1.12);
+}
+
+.button:active {
+	transform: scale(0.95);
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

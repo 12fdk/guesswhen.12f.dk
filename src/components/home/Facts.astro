@@ -1,0 +1,66 @@
+---
+import Screen from './Screen.astro';
+import { getTranslation } from '../../i18n/index';
+
+const { locale } = Astro.props;
+const { howToPlay, features } = getTranslation(locale);
+---
+
+<section>
+	<div class="ipad"><Screen locale={locale} screen="ipad" sizes="(max-width: 52rem) 90vw, 50vw" /></div>
+	<ul>
+		{[howToPlay.features[3], ...features.items].map(fact => (
+			<li>
+				<h3>{fact.title}</h3>
+				<p>{fact.description}</p>
+			</li>
+		))}
+	</ul>
+</section>
+
+<style>
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(2.5rem, 7vw, 8rem);
+		padding-block: var(--section);
+		padding-right: var(--gutter);
+		overflow-x: clip;
+	}
+
+	/* The iPad leaves the page on the left. */
+	.ipad {
+		max-width: 56rem;
+		margin-left: -14%;
+	}
+
+	ul {
+		display: grid;
+		gap: clamp(1.75rem, 3vw, 2.75rem);
+		max-width: 36rem;
+		list-style: none;
+	}
+
+	h3 {
+		font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem);
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.025em;
+	}
+
+	p {
+		margin-top: 0.5rem;
+	}
+
+	@media (max-width: 52rem) {
+		section {
+			grid-template-columns: minmax(0, 1fr);
+			padding-left: var(--gutter);
+		}
+
+		.ipad {
+			margin-left: -22%;
+		}
+	}
+</style>

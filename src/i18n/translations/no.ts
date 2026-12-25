@@ -1,7 +1,7 @@
 export default {
   meta: {
-    title: 'GuessWhen - Gåte der du gjetter året',
-    description: 'Tre hint. Ett år. Hvor nær kan du komme? En gratis gåte om historie, musikk, film, sport og popkultur for iPhone og iPad.',
+    title: 'GuessWhen - Quiz der du gjetter året',
+    description: 'Tre hint. Ett år. Hvor nær kan du komme? En gratis quiz om historie, musikk, film, sport og popkultur for iPhone og iPad.',
   },
   hero: {
     tagline: '3 hint. 1 år. Hvor nær kan du komme?',
@@ -13,37 +13,30 @@ export default {
     sectionTitle: 'Appen',
     screens: [
       {
-        file: 'no-01_Guess.webp',
-        alt: 'Rundeskrermen: tre hint fra det samme året, en tidslinje å dra i og en knapp for å låse svaret',
+        alt: 'Rundeskjermen: tre hint fra det samme året, en tidslinje å dra i og en knapp for å låse svaret',
         caption: ['Tre hint. Ett år.', 'Hvert ekstra hint senker maksimum'],
       },
       {
-        file: 'no-02_Reveal.webp',
         alt: 'Avsløringen: det riktige årstallet ved siden av svaret ditt, med årene du var unna',
         caption: ['Jo nærmere, jo flere poeng', 'Treffer du riktig år?'],
       },
       {
-        file: 'no-03_Result.webp',
-        alt: 'Resultatskrermen: poeng per runde og nøyaktige svar',
+        alt: 'Resultatskjermen: poeng per runde og nøyaktige svar',
         caption: ['Spill i ditt eget tempo', '5, 10 eller 20 runder uten tidsgrense'],
       },
       {
-        file: 'no-04_Daily.webp',
         alt: 'Daily 10-skjermen med de ti spørsmålene for dagen og rekken din',
         caption: ['Daily 10', 'Ti spørsmål om dagen. Hold rekken i gang.'],
       },
       {
-        file: 'no-05_Leaderboard.webp',
         alt: 'Topplisten fra Game Center med plassen din og poengene dine',
         caption: ['Klatre på topplisten', 'Sammenlign poengene dine i Game Center'],
       },
       {
-        file: 'no-06_Stats.webp',
         alt: 'Statistikken din: poeng, nøyaktige svar og ditt sterkeste tiår',
         caption: ['Finn ditt sterkeste tiår', 'Følg poengene og de nøyaktige svarene'],
       },
       {
-        file: 'no-07_Start.webp',
         alt: 'Startskjermen: spill alene eller Daily 10, velg runder og temaer',
         caption: ['Hvor godt husker du historien?', 'Spill offline, hvor som helst'],
       },
@@ -55,11 +48,11 @@ export default {
     features: [
       {
         title: 'Tre hint, ett år',
-        description: 'Du starter med ett hint. Usikker? Åpne et annet, men hvert ekstra hint senker poenget du kan få.',
+        description: 'Du starter med ett hint. Usikker? Åpne et til, men hvert ekstra hint senker poengene du kan få.',
       },
       {
         title: 'Nærmere gir mer poeng',
-        description: 'Dra tidslinjen til gjetningen din, eller bruk knappene + og -. Eksakt år på det første hintet gir alle 1.000 poeng.',
+        description: 'Dra tidslinjen til gjetningen din, eller bruk knappene + og -. Eksakt år på det første hintet gir alle 1000 poeng.',
       },
       {
         title: 'Daily 10',
@@ -76,7 +69,7 @@ export default {
     items: [
       {
         title: 'Spill din måte',
-        description: 'Velg 5, 10 eller 20 rundor, og temaene og tiårene du liker. Det er ingen tidsbegrensning.',
+        description: 'Velg 5, 10 eller 20 runder, og temaene og tiårene du liker. Det er ingen tidsbegrensning.',
       },
       {
         title: 'Del resultatene dine',
@@ -90,17 +83,6 @@ export default {
         title: 'Ingen konto, ingen reklame',
         description: 'GuessWhen er gratis, uten reklame og uten kjøp. Last den ned og start å spille.',
       }
-    ],
-  },
-  perfectFor: {
-    title: 'Perfekt for',
-    items: [
-      'Togreiser og flyreiser',
-      'En kort pause',
-      'Rolige kvelder på sofaen',
-      'En daglig utfordring',
-      'Historieentusiaster',
-      'Musikk-, film- og sportswingte'
     ],
   },
   finalCta: {

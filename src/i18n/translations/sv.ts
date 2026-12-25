@@ -1,7 +1,7 @@
 export default {
   meta: {
-    title: 'GuessWhen - Gåta, där du gissar året',
-    description: 'Tre ledtrådar. Ett år. Hur nära kan du komma? En gratis gåta om historia, musik, film, sport och popkultur för iPhone och iPad.',
+    title: 'GuessWhen - Quiz där du gissar året',
+    description: 'Tre ledtrådar. Ett år. Hur nära kan du komma? Ett gratis quiz om historia, musik, film, sport och popkultur för iPhone och iPad.',
   },
   hero: {
     tagline: '3 ledtrådar. 1 år. Hur nära kan du komma?',
@@ -13,37 +13,30 @@ export default {
     sectionTitle: 'Appen',
     screens: [
       {
-        file: 'sv-01_Guess.webp',
         alt: 'Rundskärmen: tre ledtrådar från samma år, en tidslinje att dra i och en knapp för att låsa ditt svar',
         caption: ['Tre ledtrådar. Ett år.', 'Varje extra ledtråd sänker ditt maximum'],
       },
       {
-        file: 'sv-02_Reveal.webp',
-        alt: 'Avslöjandet: det rätta åtalet bredvid ditt svar, med åren du var ifrån',
+        alt: 'Avslöjandet: det rätta årtalet bredvid ditt svar, med åren du var ifrån',
         caption: ['Ju närmare, desto fler poäng', 'Prickar du rätt år?'],
       },
       {
-        file: 'sv-03_Result.webp',
         alt: 'Resultatskärmen: poäng per runda och exakta svar',
         caption: ['Spela i din egen takt', '5, 10 eller 20 rundor utan tidsgräns'],
       },
       {
-        file: 'sv-04_Daily.webp',
         alt: 'Daily 10-skärmen med de tio frågorna för dagen och din svit',
         caption: ['Daily 10', 'Tio frågor om dagen. Håll din svit.'],
       },
       {
-        file: 'sv-05_Leaderboard.webp',
         alt: 'Topplistan från Game Center med din plats och dina poäng',
         caption: ['Klättra på topplistan', 'Jämför dina poäng i Game Center'],
       },
       {
-        file: 'sv-06_Stats.webp',
         alt: 'Din statistik: poäng, exakta svar och ditt starkaste årtionde',
         caption: ['Hitta ditt starkaste årtionde', 'Följ dina poäng och exakta svar'],
       },
       {
-        file: 'sv-07_Start.webp',
         alt: 'Startskärmen: spela solo eller Daily 10, välj rundor och teman',
         caption: ['Hur väl minns du historien?', 'Spela offline, var som helst'],
       },
@@ -59,7 +52,7 @@ export default {
       },
       {
         title: 'Närmare ger fler poäng',
-        description: 'Dra tidslinjen till din gissning, eller använd knapparna + och -. Exakt år på den första ledtråden ger alla 1.000 poäng.',
+        description: 'Dra tidslinjen till din gissning, eller använd knapparna + och -. Exakt år på den första ledtråden ger alla 1 000 poäng.',
       },
       {
         title: 'Daily 10',
@@ -67,7 +60,7 @@ export default {
       },
       {
         title: 'Spela offline',
-        description: 'Alla frågor ligger i appen, så du kan spela på tåget, i flyget eller på soffan.',
+        description: 'Alla frågor ligger i appen, så du kan spela på tåget, på flyget eller i soffan.',
       }
     ],
   },
@@ -92,19 +85,8 @@ export default {
       }
     ],
   },
-  perfectFor: {
-    title: 'Perfekt för',
-    items: [
-      'Tågresor och flygningar',
-      'En kort paus',
-      'Lugna kvällar på soffan',
-      'En daglig utmaning',
-      'Historieentusiaster',
-      'Musik-, film- och sportintresserade'
-    ],
-  },
   finalCta: {
-    title: 'Hur väl kan du historien?',
+    title: 'Hur väl minns du historien?',
     description: 'Spela GuessWhen och se hur nära du kan komma.',
   },
   gameNightPage: {

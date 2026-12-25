@@ -9,15 +9,11 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/check-todos.js",
     "preview": "astro preview",
+    "test": "node --test src/game/",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.11",
     "@astrojs/sitemap": "3.7.8",
-    "@phosphor-icons/react": "^2.1.10",
-    "astro": "^7.5.2",
-    "motion": "^15.0.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "astro": "^7.5.2"
   }
 }

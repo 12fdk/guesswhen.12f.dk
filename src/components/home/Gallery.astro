@@ -1,0 +1,109 @@
+---
+import Screen from './Screen.astro';
+import { getTranslation } from '../../i18n/index';
+
+const { locale } = Astro.props;
+const { sectionTitle, screens } = getTranslation(locale).appPreview;
+const shown = [
+	{ screen: 'result', caption: screens[2].caption },
+	{ screen: 'leaderboard', caption: screens[4].caption },
+	{ screen: 'stats', caption: screens[5].caption },
+	{ screen: 'start', caption: screens[6].caption },
+] as const;
+---
+
+<section>
+	<h2 class="wrap" id="app-title">{sectionTitle}</h2>
+	<div class="strip" tabindex="0" role="region" aria-labelledby="app-title">
+		<ul>
+			{shown.map(({ screen, caption }) => (
+				<li>
+					<Screen locale={locale} screen={screen} sizes="(max-width: 52rem) 70vw, 320px" />
+					<div>
+						<h3>{caption[0]}</h3>
+						<p>{caption[1]}</p>
+					</div>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	section {
+		padding-top: var(--section);
+	}
+
+	.strip {
+		--edge: max(var(--gutter), calc((100vw - 84rem) / 2 + var(--gutter)));
+		overflow-x: auto;
+		margin-top: clamp(2.5rem, 4vw, 4rem);
+		padding-bottom: 2rem;
+		scroll-snap-type: x proximity;
+		scroll-padding-inline: var(--edge);
+	}
+
+	.strip:focus-visible {
+		outline-offset: -3px;
+	}
+
+	/* A scrollbar that is always visible shows that there is more to the right. */
+	.strip::-webkit-scrollbar {
+		height: 8px;
+	}
+
+	.strip::-webkit-scrollbar-track {
+		margin-inline: var(--gutter);
+		border-radius: 4px;
+		background: var(--card);
+	}
+
+	.strip::-webkit-scrollbar-thumb {
+		border-radius: 4px;
+		background: var(--violet);
+	}
+
+	ul {
+		display: flex;
+		gap: clamp(2.5rem, 3.5vw, 5rem);
+		width: max-content;
+		padding-inline: var(--edge);
+		list-style: none;
+	}
+
+	li {
+		display: grid;
+		grid-template-columns: 20rem 14rem;
+		align-items: end;
+		gap: 1.5rem;
+		scroll-snap-align: start;
+	}
+
+	li div {
+		padding-bottom: 3rem;
+	}
+
+	h3 {
+		font-size: clamp(1.5rem, 2vw, 1.75rem);
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		hyphens: auto;
+	}
+
+	p {
+		margin-top: 0.75rem;
+	}
+
+	@media (max-width: 52rem) {
+		li {
+			grid-template-columns: min(70vw, 20rem);
+			align-content: start;
+			align-items: start;
+		}
+
+		li div {
+			padding-bottom: 0;
+		}
+	}
+</style>

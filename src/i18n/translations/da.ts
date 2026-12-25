@@ -13,37 +13,30 @@ export default {
     sectionTitle: 'Appen',
     screens: [
       {
-        file: 'da-01_Guess.webp',
         alt: 'Rundeskrærmen: tre hints fra det samme år, en tidslinje at trække i, og en knap til at låse dit svar',
         caption: ['Tre hints. Ét år.', 'Hvert ekstra hint sænker dit maksimum'],
       },
       {
-        file: 'da-02_Reveal.webp',
         alt: 'Afsløringen: det rigtige årstal ved siden af dit svar, med årene du var fra',
         caption: ['Jo tættere på, jo flere point', 'Rammer du det rigtige år?'],
       },
       {
-        file: 'da-03_Result.webp',
         alt: 'Resultatskærmen: point pr. runde og præcise svar',
         caption: ['Spil i dit eget tempo', '5, 10 eller 20 runder uden tidsgrænse'],
       },
       {
-        file: 'da-04_Daily.webp',
         alt: 'Daily 10-skærmen med de ti spørgsmål for dagen og din stime',
         caption: ['Daily 10', 'Ti spørgsmål om dagen. Hold din stime.'],
       },
       {
-        file: 'da-05_Leaderboard.webp',
         alt: 'Ranglisten fra Game Center med din plads og dine point',
         caption: ['Kravl op ad ranglisten', 'Sammenlign dine point i Game Center'],
       },
       {
-        file: 'da-06_Stats.webp',
         alt: 'Din statistik: point, præcise svar og dit stærkeste årti',
         caption: ['Find dit stærkeste årti', 'Følg dine point og præcise svar'],
       },
       {
-        file: 'da-07_Start.webp',
         alt: 'Startskærmen: spil alene eller Daily 10, vælg runder og temaer',
         caption: ['Hvor godt husker du historien?', 'Spil offline, hvor som helst'],
       },
@@ -90,17 +83,6 @@ export default {
         title: 'Ingen konto, ingen reklamer',
         description: 'GuessWhen er gratis, uden reklamer og uden køb. Hent appen, og begynd at spille.',
       },
-    ],
-  },
-  perfectFor: {
-    title: 'Perfekt til',
-    items: [
-      'Togture og flyrejser',
-      'En kort pause',
-      'Rolige aftener på sofaen',
-      'En daglig udfordring',
-      'Historieinteresserede',
-      'Fans af musik, film og sport',
     ],
   },
   finalCta: {

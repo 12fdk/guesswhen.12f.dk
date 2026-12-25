@@ -1,94 +1,118 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import LanguageSwitcher from './LanguageSwitcher.astro';
-import { getTranslation, defaultLocale } from '../i18n/index';
+import { getTranslation, pageUrl, defaultLocale } from '../i18n/index';
 
 interface Props {
-  locale?: string;
+	locale?: string;
 }
 
 const { locale = defaultLocale } = Astro.props;
 const t = getTranslation(locale).privacy;
-const path = locale === defaultLocale ? 'privacy/' : `${locale}/privacy/`;
+const headings = [...t.sections.map(section => section.title), t.contactTitle];
 ---
 
 <Layout
-  title={t.meta.title}
-  description={t.meta.description}
-  locale={locale}
-  page="privacy"
-  canonical={`https://guesswhen.12f.dk/${path}`}
+	title={t.meta.title}
+	description={t.meta.description}
+	locale={locale}
+	page="privacy"
+	path="privacy/"
+	canonical={`https://guesswhen.12f.dk${pageUrl(locale, 'privacy/')}`}
 >
-  <main class="privacy">
-    <LanguageSwitcher locale={locale} currentPath="privacy/" />
-    <h1>{t.title}</h1>
+	<div class="privacy wrap">
+		<h1 id="title">{t.title}</h1>
+		<p class="updated">{t.lastUpdated}</p>
 
-    {t.sections.map(section => (
-      <section>
-        <h2>{section.title}</h2>
-        {section.paragraphs.map(paragraph => <p set:html={paragraph} />)}
-      </section>
-    ))}
+		<nav aria-labelledby="title">
+			<ul role="list">
+				{headings.map((heading, i) => <li><a href={`#section-${i + 1}`}>{heading}</a></li>)}
+			</ul>
+		</nav>
 
-    <section>
-      <h2>{t.contactTitle}</h2>
-      <p>{t.contactText} <a href="mailto:guesswhen@12f.dk">guesswhen@12f.dk</a>.</p>
-    </section>
+		<div class="text">
+			{t.sections.map((section, i) => (
+				<section id={`section-${i + 1}`}>
+					<h2>{section.title}</h2>
+					{section.paragraphs.map(paragraph => <p set:html={paragraph} />)}
+				</section>
+			))}
 
-    <p class="last-updated">{t.lastUpdated}</p>
-  </main>
+			<section id={`section-${headings.length}`}>
+				<h2>{t.contactTitle}</h2>
+				<p>{t.contactText} <a href="mailto:guesswhen@12f.dk">guesswhen@12f.dk</a>.</p>
+			</section>
+		</div>
+	</div>
 </Layout>
 
 <style>
-  .privacy {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 4rem 2rem;
-  }
+	.privacy {
+		display: grid;
+		grid-template-columns: minmax(0, 18rem) minmax(0, 54ch);
+		column-gap: clamp(3rem, 9vw, 9rem); /* 54ch of Rubik is about 68 characters of text */
+		padding-block: clamp(7rem, 11vw, 10rem) var(--section);
+	}
 
-  .privacy h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 3rem;
-    color: var(--text);
-  }
+	h1,
+	.updated {
+		grid-column: 1 / -1;
+	}
 
-  .privacy h2 {
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    color: var(--text);
-  }
+	h1 {
+		font-size: min(var(--step-3), 7.2vw); /* "Datenschutzerklärung" is one word */
+		font-weight: 900;
+	}
 
-  .privacy p {
-    color: var(--text-secondary);
-    line-height: 1.7;
-    margin-bottom: 1rem;
-  }
+	.updated {
+		margin-block: 1rem clamp(3rem, 6vw, 5rem);
+		color: var(--text-secondary);
+	}
 
-  .privacy a {
-    color: var(--violet-light);
-  }
+	nav ul {
+		position: sticky;
+		top: 2rem;
+		list-style: none;
+	}
 
-  .last-updated {
-    margin-top: 3rem;
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-    font-style: italic;
-  }
+	nav a {
+		display: block;
+		padding-block: 0.6rem;
+		color: var(--text-secondary);
+		line-height: 1.35;
+		text-decoration: none;
+	}
 
-  @media (max-width: 768px) {
-    .privacy {
-      padding: 2rem 1rem;
-    }
+	nav a:hover {
+		color: var(--text);
+		text-decoration: underline;
+	}
 
-    .privacy h1 {
-      font-size: 2rem;
-    }
+	section {
+		scroll-margin-top: -3rem;
+	}
 
-    .privacy h2 {
-      font-size: 1.25rem;
-    }
-  }
+	section + section {
+		margin-top: 3.5rem;
+	}
+
+	h2 {
+		font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+		line-height: 1.15;
+	}
+
+	.text p {
+		margin-top: 1rem;
+		line-height: 1.7;
+		overflow-wrap: break-word;
+	}
+
+	@media (max-width: 58rem) {
+		.privacy {
+			grid-template-columns: minmax(0, 54ch);
+		}
+
+		nav {
+			display: none;
+		}
+	}
 </style>
