@@ -6,7 +6,7 @@ import OccasionGrid from '../../components/OccasionGrid.astro';
 import AppStoreBadge from '../../components/AppStoreBadge.astro';
 import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
 import { getTranslation, getLanguageInfo, defaultLocale, locales } from '../../i18n/index';
-import { Question, Trophy, Users, WifiSlash, Eye, ShareNetwork, Globe, ShieldCheck } from '@phosphor-icons/react';
+import { Question, Trophy, CalendarCheck, WifiSlash, Eye, ShareNetwork, Globe, ShieldCheck } from '@phosphor-icons/react';
 
 export function getStaticPaths() {
   return locales.map(locale => ({
@@ -52,7 +52,7 @@ const basePath = import.meta.env.BASE_URL.endsWith('/')
               <Fragment slot="icon">
                 {i === 0 && <Question size={24} weight="bold" />}
                 {i === 1 && <Trophy size={24} weight="bold" />}
-                {i === 2 && <Users size={24} weight="bold" />}
+                {i === 2 && <CalendarCheck size={24} weight="bold" />}
                 {i === 3 && <WifiSlash size={24} weight="bold" />}
               </Fragment>
               <h3 class="feature-title" slot="title">{feature.title}</h3>

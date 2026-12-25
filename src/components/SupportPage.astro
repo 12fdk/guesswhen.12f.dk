@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { getTranslation, defaultLocale } from '../i18n/index';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getTranslation(locale).support;
+const path = locale === defaultLocale ? 'support/' : `${locale}/support/`;
+---
+
+<Layout
+  title={t.meta.title}
+  description={t.meta.description}
+  locale={locale}
+  page="support"
+  canonical={`https://guesswhen.12f.dk/${path}`}
+>
+  <main class="support">
+    <LanguageSwitcher locale={locale} currentPath="support/" />
+    <h1>{t.title}</h1>
+
+    <section>
+      <h2>{t.contactTitle}</h2>
+      <p>{t.contactText} <a href="mailto:guesswhen@12f.dk">guesswhen@12f.dk</a>.</p>
+    </section>
+
+    <section>
+      <h2>{t.faqTitle}</h2>
+      {t.faq.map(item => (
+        <div class="faq-item">
+          <h3>{item.question}</h3>
+          <p set:html={item.answer} />
+        </div>
+      ))}
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .support {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  .support h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    color: var(--text);
+  }
+
+  .support h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .support h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .support p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .support a {
+    color: var(--violet-light);
+  }
+
+  .faq-item {
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .support {
+      padding: 2rem 1rem;
+    }
+
+    .support h1 {
+      font-size: 2rem;
+    }
+
+    .support h2 {
+      font-size: 1.25rem;
+    }
+  }
+</style>

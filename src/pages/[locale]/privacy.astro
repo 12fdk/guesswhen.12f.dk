@@ -1,0 +1,11 @@
+---
+import PrivacyPage from '../../components/PrivacyPage.astro';
+import { defaultLocale, locales } from '../../i18n/index';
+
+// The page of the default language is /privacy/, the address in App Store Connect.
+export function getStaticPaths() {
+  return locales.filter(locale => locale !== defaultLocale).map(locale => ({ params: { locale } }));
+}
+---
+
+<PrivacyPage locale={Astro.params.locale} />

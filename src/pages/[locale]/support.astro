@@ -1,0 +1,11 @@
+---
+import SupportPage from '../../components/SupportPage.astro';
+import { defaultLocale, locales } from '../../i18n/index';
+
+// The page of the default language is /support/, the address in App Store Connect.
+export function getStaticPaths() {
+  return locales.filter(locale => locale !== defaultLocale).map(locale => ({ params: { locale } }));
+}
+---
+
+<SupportPage locale={Astro.params.locale} />

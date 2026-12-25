@@ -1,5 +1,5 @@
 ---
-import { getLanguageInfo, defaultLocale } from '../i18n/index';
+import { getLanguageInfo, getTranslation, defaultLocale } from '../i18n/index';
 import Footer from '../components/Footer.astro';
 import StructuredData from '../components/StructuredData.astro';
 
@@ -11,7 +11,7 @@ interface Props {
 	page?: 'home' | 'game-night' | 'birthday' | 'family' | 'support' | 'privacy';
 }
 
-const { title, description = "3 hints. 1 year. Closest wins. The social trivia game for game nights, birthdays, and parties.", locale = defaultLocale, canonical, page = 'home' } = Astro.props;
+const { title, locale = defaultLocale, description = getTranslation(locale).meta.description, canonical, page = 'home' } = Astro.props;
 const langInfo = getLanguageInfo(locale);
 const { locales } = await import('../i18n/config');
 ---
