@@ -1,239 +1,47 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
-import { getTranslation, getLanguageInfo, defaultLocale, locales } from '../../../i18n/index';
-import AppStoreBadge from '../../../components/AppStoreBadge.astro';
-import LanguageSwitcher from '../../../components/LanguageSwitcher.astro';
+import GamePage from '../../../components/GamePage.astro';
+import { locales } from '../../../i18n/index';
 
 export function getStaticPaths() {
-  return locales.map(locale => ({
-    params: { locale },
-    props: { locale }
-  }));
+	return locales.map(locale => ({ params: { locale } }));
 }
 
-const { locale = defaultLocale } = Astro.params;
-const { locale: localeProp } = Astro.props;
-const actualLocale = localeProp || locale || defaultLocale;
-const t = getTranslation(actualLocale);
-const langInfo = getLanguageInfo(actualLocale);
+// Three players, the same ten questions. The marks are those of the text that the app shares: exact, points, no points.
+const players = ['EPPEPPENPP', 'PPEPNPPEPP', 'PEPPPEPPEN'];
 ---
 
-<Layout 
-  title={t.familyPage.meta.title} 
-  description={t.familyPage.meta.description}
-  locale={actualLocale}
-  page="family"
-  canonical={`https://guesswhen.12f.dk/${actualLocale}/games/family/`}
->
-  <main dir={langInfo.dir}>
-    <LanguageSwitcher locale={actualLocale} currentPath="games/family/" />
-    
-    <article class="content-page">
-      <header class="page-header">
-        <h1>{t.familyPage.title}</h1>
-        <p class="lead">{t.familyPage.lead}</p>
-      </header>
-
-      <section class="content-section">
-        <h2>{t.familyPage.whyTitle}</h2>
-        <p>{t.familyPage.whyText}</p>
-      </section>
-
-      <section class="content-section">
-        <h2>{t.familyPage.howTitle}</h2>
-        <div class="feature-list">
-          {t.familyPage.howSteps.map((step, i) => (
-            <div class="feature-item">
-              <h3>{i + 1}. {step.title}</h3>
-              <p>{step.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section class="content-section">
-        <h2>{t.familyPage.tipsTitle}</h2>
-        <ul class="tips-list">
-          {t.familyPage.tips.map(tip => (
-            <li>{tip}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="cta-section">
-        <h2>{t.familyPage.cta.title}</h2>
-        <p>{t.familyPage.cta.description}</p>
-        <AppStoreBadge comingSoon={true} />
-      </section>
-
-      <nav class="related-links">
-        <h3>{t.familyPage.relatedTitle}</h3>
-        <ul>
-          <li><a href={`/${actualLocale}/games/game-night/`}>{t.familyPage.relatedLinks.gameNight}</a></li>
-          <li><a href={`/${actualLocale}/games/birthday/`}>{t.familyPage.relatedLinks.birthday}</a></li>
-          <li><a href={`/${actualLocale}/`}>{t.familyPage.relatedLinks.home}</a></li>
-        </ul>
-      </nav>
-    </article>
-  </main>
-</Layout>
+<GamePage locale={Astro.params.locale} page="family">
+	<div class="players wrap" aria-hidden="true">
+		{players.map(marks => <div>{[...marks].map(mark => <i class={mark} />)}</div>)}
+	</div>
+</GamePage>
 
 <style>
-  .content-page {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 3rem 2rem;
-  }
+	.players {
+		display: grid;
+		gap: clamp(0.4rem, 1.4vw, 1.25rem);
+		padding-top: var(--section);
+	}
 
-  .page-header {
-    margin-bottom: 3rem;
-  }
+	.players div {
+		display: grid;
+		grid-template-columns: repeat(10, 1fr);
+		gap: clamp(0.4rem, 1.4vw, 1.25rem);
+	}
 
-  .page-header h1 {
-    font-size: 2.75rem;
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.02em;
-  }
+	i {
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: var(--violet);
+	}
 
-  .lead {
-    font-size: 1.25rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-  }
+	.E {
+		border-radius: 0;
+		background: var(--gold);
+		clip-path: polygon(50% 0, 64% 33%, 100% 37%, 73% 60%, 82% 95%, 50% 76%, 18% 95%, 27% 60%, 0 37%, 36% 33%);
+	}
 
-  .content-section {
-    margin-bottom: 3rem;
-  }
-
-  .content-section h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.01em;
-  }
-
-  .content-section p {
-    color: var(--text-secondary);
-    line-height: 1.7;
-    margin-bottom: 1rem;
-  }
-
-  .feature-list {
-    display: grid;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-  }
-
-  .feature-item {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 1.5rem;
-  }
-
-  .feature-item h3 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-  }
-
-  .feature-item p {
-    margin-bottom: 0;
-  }
-
-  .tips-list {
-    list-style: none;
-    margin-top: 1rem;
-  }
-
-  .tips-list li {
-    padding-left: 1.5rem;
-    position: relative;
-    margin-bottom: 0.75rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-  }
-
-  .tips-list li::before {
-    content: "→";
-    position: absolute;
-    left: 0;
-    color: var(--violet-light);
-    font-weight: 700;
-  }
-
-  .cta-section {
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.12) 0%, rgba(208, 166, 255, 0.08) 100%);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 2.5rem;
-    text-align: center;
-    margin-bottom: 3rem;
-  }
-
-  .cta-section h2 {
-    font-size: 1.75rem;
-    margin-bottom: 1rem;
-  }
-
-  .cta-section p {
-    color: var(--text-secondary);
-    margin-bottom: 1.5rem;
-  }
-
-  .related-links {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 2rem;
-  }
-
-  .related-links h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-  }
-
-  .related-links ul {
-    list-style: none;
-  }
-
-  .related-links li {
-    margin-bottom: 0.5rem;
-  }
-
-  .related-links a {
-    color: var(--violet-light);
-    text-decoration: none;
-    display: inline-block;
-    padding: 0.5rem 0;
-  }
-
-  .related-links a:hover {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 768px) {
-    .content-page {
-      padding: 2rem 1rem;
-    }
-
-    .page-header h1 {
-      font-size: 2rem;
-    }
-
-    .lead {
-      font-size: 1.125rem;
-    }
-
-    .content-section h2 {
-      font-size: 1.5rem;
-    }
-
-    .cta-section {
-      padding: 2rem 1.5rem;
-    }
-  }
+	.N {
+		background: var(--border);
+	}
 </style>

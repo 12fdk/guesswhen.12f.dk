@@ -3,6 +3,7 @@ import { defaultLocale } from './config';
 // Short interface texts. The texts of the playable round are the app's own (Localizable.xcstrings).
 const ui = {
   en: {
+    round: { total: 'Your points after three rounds', seeTotal: 'See your total' },
     skip: 'Skip to content', menu: 'Main menu', language: 'Language', home: 'GuessWhen home',
     nav: { play: 'Try a round', how: 'How to play', daily: 'Daily 10', support: 'Support', privacy: 'Privacy' },
     badge: { soon: 'Coming soon to', devices: 'iPhone and iPad', download: 'Download on the' },
@@ -18,6 +19,7 @@ const ui = {
     },
   },
   es: {
+    round: { total: 'Tus puntos tras tres rondas', seeTotal: 'Ver tu total' },
     skip: 'Ir al contenido', menu: 'Menú principal', language: 'Idioma', home: 'Inicio de GuessWhen',
     nav: { play: 'Prueba una ronda', how: 'Cómo se juega', daily: 'Daily 10', support: 'Ayuda', privacy: 'Privacidad' },
     badge: { soon: 'Muy pronto en', devices: 'iPhone y iPad', download: 'Consíguelo en el' },
@@ -33,6 +35,7 @@ const ui = {
     },
   },
   da: {
+    round: { total: 'Dine point efter tre runder', seeTotal: 'Se dit samlede resultat' },
     skip: 'Gå til indholdet', menu: 'Hovedmenu', language: 'Sprog', home: 'GuessWhens forside',
     nav: { play: 'Prøv en runde', how: 'Sådan spiller du', daily: 'Daily 10', support: 'Hjælp', privacy: 'Privatliv' },
     badge: { soon: 'Kommer snart til', devices: 'iPhone og iPad', download: 'Hent i' },
@@ -48,6 +51,7 @@ const ui = {
     },
   },
   sv: {
+    round: { total: 'Dina poäng efter tre rundor', seeTotal: 'Se ditt slutresultat' },
     skip: 'Gå till innehållet', menu: 'Huvudmeny', language: 'Språk', home: 'GuessWhens startsida',
     nav: { play: 'Prova en runda', how: 'Så spelar du', daily: 'Daily 10', support: 'Hjälp', privacy: 'Integritet' },
     badge: { soon: 'Kommer snart till', devices: 'iPhone och iPad', download: 'Hämta i' },
@@ -63,6 +67,7 @@ const ui = {
     },
   },
   no: {
+    round: { total: 'Poengene dine etter tre runder', seeTotal: 'Se sluttresultatet ditt' },
     skip: 'Gå til innholdet', menu: 'Hovedmeny', language: 'Språk', home: 'GuessWhens forside',
     nav: { play: 'Prøv en runde', how: 'Slik spiller du', daily: 'Daily 10', support: 'Hjelp', privacy: 'Personvern' },
     badge: { soon: 'Kommer snart til', devices: 'iPhone og iPad', download: 'Last ned fra' },
@@ -78,6 +83,7 @@ const ui = {
     },
   },
   de: {
+    round: { total: 'Deine Punkte nach drei Runden', seeTotal: 'Gesamtergebnis ansehen' },
     skip: 'Zum Inhalt', menu: 'Hauptmenü', language: 'Sprache', home: 'GuessWhen-Startseite',
     nav: { play: 'Runde testen', how: 'So wird gespielt', daily: 'Daily 10', support: 'Hilfe', privacy: 'Datenschutz' },
     badge: { soon: 'Bald verfügbar für', devices: 'iPhone und iPad', download: 'Laden im' },

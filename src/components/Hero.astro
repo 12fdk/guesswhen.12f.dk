@@ -1,158 +1,131 @@
 ---
-import TimelineVisual from './TimelineVisual.astro';
+import { Image } from 'astro:assets';
 import AppStoreBadge from './AppStoreBadge.astro';
-import ScreenshotGallery from './ScreenshotGallery.astro';
+import PlayableRound from './PlayableRound.astro';
+import keyart from '../assets/art/keyart.webp';
+import { getTranslation } from '../i18n/index';
 
-interface Props {
-  tagline: string;
-  description: string;
-  ctaNote: string;
-  appPreview: {
-    alt: string;
-    sectionTitle: string;
-    screens: {
-      file: string;
-      alt: string;
-      caption: string[];
-    }[];
-  };
-}
-
-const { tagline, description, ctaNote, appPreview } = Astro.props;
+const { locale } = Astro.props;
+const t = getTranslation(locale).hero;
+// A number stays on the line of its word.
+const tagline = t.tagline.replace(/(\d) /g, '$1\u00a0');
 ---
 
-<section class="hero">
-  <div class="hero-grid">
-    <div class="hero-content">
-      <h1 class="logo"><span class="when">WHEN</span><span class="question">?</span></h1>
-      <p class="tagline">{tagline}</p>
-      <p class="description">{description}</p>
-      <div class="cta-section">
-        <AppStoreBadge comingSoon={true} />
-        <p class="cta-note">{ctaNote}</p>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <TimelineVisual />
-    </div>
-  </div>
+<section class="hero" id="play">
+	<div class="art" aria-hidden="true">
+		<Image src={keyart} alt="" widths={[852]} sizes="100vw" loading="eager" fetchpriority="high" />
+	</div>
+	<div class="wrap grid">
+		<h1 style={`--length:${tagline.length}`}>{tagline}</h1>
+		<div class="about">
+			<p>{t.description}</p>
+			<AppStoreBadge locale={locale} source="hero" />
+		</div>
+		<PlayableRound locale={locale} />
+	</div>
 </section>
 
-<ScreenshotGallery sectionTitle={appPreview.sectionTitle} screens={appPreview.screens} />
-
 <style>
-  .hero {
-    min-height: 100dvh;
-    display: flex;
-    align-items: center;
-    padding: 6rem 2rem 4rem;
-    position: relative;
-  }
+	.hero {
+		position: relative;
+		isolation: isolate;
+		overflow: clip;
+		padding-top: 5.5rem;
+	}
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 4rem;
-    align-items: center;
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
-  }
+	/* On a phone the round comes before the description. */
+	.grid {
+		display: grid;
+		grid-template: 'title' 'hints' 'stage' 'about' / minmax(0, 1fr);
+		gap: 0.875rem;
+	}
 
-  .hero-content {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
+	h1 {
+		grid-area: title;
+		font-size: clamp(1.625rem, 7.4vw, 3.25rem);
+	}
 
-  .logo {
-    font-size: 4rem;
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    text-align: left;
-    margin-bottom: 1rem;
-  }
-  
-  .when {
-    color: var(--text);
-  }
-  
-  .question {
-    color: var(--violet);
-  }
+	.about {
+		grid-area: about;
+		display: grid;
+		gap: 1.25rem;
+		margin-top: 2rem;
+	}
 
-  .tagline {
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--text);
-    letter-spacing: -0.02em;
-  }
+	.about p {
+		max-width: 34rem;
+		color: var(--text);
+	}
 
-  .description {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-    max-width: 540px;
-  }
+	.art {
+		position: absolute;
+		z-index: -1;
+		top: 0;
+		left: 50%;
+		width: max(100%, 34rem);
+		aspect-ratio: 852 / 600;
+		transform: translateX(-50%);
+		opacity: 0.4;
+		mask-image: linear-gradient(#000 45%, transparent 95%);
+	}
 
-  .cta-section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    align-items: flex-start;
-  }
+	.art img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+	}
 
-  .cta-note {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-  }
+	@media (min-width: 60rem) {
+		.hero {
+			padding-top: 6rem;
+		}
 
-  .hero-visual {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+		.grid {
+			grid-template:
+				'title hints' auto
+				'about hints' 1fr
+				'stage stage' auto / minmax(0, 1fr) minmax(0, 1fr);
+			gap: 1.25rem clamp(2rem, 5vw, 5rem);
+		}
 
-  @media (max-width: 1024px) {
-    .hero {
-      padding: 4rem 2rem;
-      min-height: auto;
-    }
+		h1 {
+			/* A longer language gets a smaller size, so the title keeps three lines. */
+			font-size: clamp(2.5rem, 188vw / var(--length), 4.5rem);
+		}
 
-    .hero-grid {
-      grid-template-columns: 1fr;
-      gap: 3rem;
-    }
+		.about {
+			align-content: start;
+			gap: 1.5rem;
+			margin-top: 0;
+		}
 
-    .hero-visual {
-      order: -1;
-    }
+		/* The figures stand on the timeline, behind the year. */
+		.art {
+			top: auto;
+			bottom: 0;
+			width: min(100%, 100rem);
+			opacity: 0.65;
+			mask-image: linear-gradient(transparent, #000 45%, #000 80%, transparent), linear-gradient(90deg, transparent, rgb(0 0 0 / 0.3) 15%, #000 55%, #000 85%, transparent);
+			mask-composite: intersect;
+		}
+	}
 
-    .logo {
-      font-size: 3rem;
-    }
+	@media (min-width: 60rem) and (max-height: 50rem) {
+		.hero {
+			padding-top: 5.25rem;
+		}
 
-    .tagline {
-      font-size: 1.75rem;
-    }
-  }
+		.grid {
+			row-gap: 0.875rem;
+		}
 
-  @media (max-width: 768px) {
-    .hero {
-      padding: 3rem 1rem;
-    }
+		h1 {
+			font-size: clamp(2.5rem, 160vw / var(--length), 3.25rem);
+		}
 
-    .logo {
-      font-size: 2.5rem;
-    }
-
-    .tagline {
-      font-size: 1.5rem;
-    }
-
-    .description {
-      font-size: 1rem;
-    }
-  }
+		.about {
+			gap: 1rem;
+		}
+	}
 </style>

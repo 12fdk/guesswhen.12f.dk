@@ -1,0 +1,877 @@
+---
+import { Image } from 'astro:assets';
+import AppStoreBadge from './AppStoreBadge.astro';
+import seal from '../assets/art/seal.webp';
+import data from '../data/rounds.json';
+import { getUi } from '../i18n/ui';
+import { maxPoints } from '../game/score.ts';
+
+type Language = keyof (typeof data.rounds)[number]['hints'][number]['text'];
+
+const { locale } = Astro.props as { locale: Language };
+const ui = getUi(locale);
+const t = ui.game;
+
+const FIRST = 1900;
+const LAST = 2026;
+const START = 1950;
+const numberLocale = locale === 'no' ? 'nb' : locale;
+
+const rounds = data.rounds.map(({ year, hints }) => ({
+	year,
+	hints: hints.map(({ category, text }) => ({
+		category: data.categories[category as keyof typeof data.categories][locale],
+		text: text[locale],
+	})),
+}));
+const config = { locale: numberLocale, start: START, rounds, t, total: ui.round.total, seeTotal: ui.round.seeTotal };
+
+const years = Array.from({ length: LAST - FIRST + 1 }, (_, i) => FIRST + i);
+const place = (year: number) => (year - FIRST) / (LAST - FIRST);
+const tick = (year: number) => (year % 10 === 0 ? 'decade' : year % 5 === 0 ? 'five' : 'one');
+const ticks = (['one', 'five', 'decade'] as const).map((size) => ({
+	size,
+	d: years.filter((year) => tick(year) === size).map((year) => `M${year - FIRST} 0V${{ one: 9, five: 15, decade: 24 }[size]}`).join(''),
+}));
+
+// Dust in the shape of hidden words. It comes from a seed, never from the hint. Five parts, so it blows away from left to right.
+const PARTS = 5;
+const DUST_WIDTH = 640;
+let seed = 7;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const dust = Array.from({ length: PARTS }, () => ({ fine: '', bright: '' }));
+for (let start = 0; start < DUST_WIDTH - 24; ) {
+	const end = Math.min(start + 24 + random() * 40, DUST_WIDTH);
+	for (let i = 0; i < (end - start) * 2.4; i++) {
+		const x = start + random() * (end - start);
+		const y = 1 + ((random() + random()) / 2) * 14;
+		const part = dust[Math.min(PARTS - 1, Math.floor((x / DUST_WIDTH) * PARTS))];
+		part[random() < 0.12 ? 'bright' : 'fine'] += `M${x.toFixed(1)} ${y.toFixed(1)}h0`;
+	}
+	start = end + 10;
+}
+---
+
+<svg class="visually-hidden" aria-hidden="true">
+	{dust.map(({ fine, bright }, i) => (
+		<symbol id={`dust-${i}`} overflow="visible">
+			<path d={fine} stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.8" />
+			<path d={bright} stroke="var(--text)" stroke-width="1.7" stroke-linecap="round" />
+		</symbol>
+	))}
+</svg>
+
+<div class="round" role="group" aria-label={t.title} data-view="play" data-config={JSON.stringify(config)}>
+	<ol class="hints">
+		{[1, 2, 3].map((n) => (
+			<li class="hint" data-state={['open', 'next', 'later'][n - 1]}>
+				{n > 1 && (
+					<Fragment>
+						<button class="opener" type="button" disabled={n > 2}>
+							<span class="show">{t.showHint.replace('{n}', String(n))}</span>
+							<span class="cost">{t.cost}</span>
+							<span class="closed" aria-hidden="true">{t.hint.replace('{n}', String(n))}</span>
+							<span class="closed visually-hidden">{t.hidden.replace('{n}', String(n))}</span>
+						</button>
+						<svg class="dust" width={DUST_WIDTH} height="44" aria-hidden="true">
+							{dust.map((_, i) => <use href={`#dust-${i}`} style={`--i:${i}`} />)}
+							{dust.slice(0, 3).map((_, i) => <use class="second" href={`#dust-${i}`} y="26" style={`--i:${i}`} />)}
+						</svg>
+					</Fragment>
+				)}
+				<div class="body" tabindex="-1">
+					<p class="label">
+						<span>{t.hint.replace('{n}', String(n))}</span>
+						<span class="category">{n === 1 && rounds[0].hints[0].category}</span>
+					</p>
+					<p class="text">{n === 1 && rounds[0].hints[0].text}</p>
+				</div>
+			</li>
+		))}
+	</ol>
+
+	<div class="stage">
+		<div class="year">
+			<p class="caption">{t.yourYear}</p>
+			<p class="number" aria-hidden="true">{START}</p>
+			<Image class="seal" src={seal} alt="" width={200} loading="lazy" />
+		</div>
+
+		<div class="ruler" style={`--at:${place(START)}`}>
+			<div class="track" aria-hidden="true">
+				{['ticks', 'ticks near'].map((name) => (
+					<svg class={name} viewBox={`0 0 ${LAST - FIRST} 24`} preserveAspectRatio="none">
+						{ticks.map(({ size, d }) => <path class={size} d={d} vector-effect="non-scaling-stroke" />)}
+					</svg>
+				))}
+				{years.filter((year) => year % 10 === 0).map((year) => (
+					<span class:list={['decade-label', { odd: year % 20 }]} style={`--at:${place(year)}`}>{year}</span>
+				))}
+				<span class="distance"></span>
+				<span class="guess"><b></b></span>
+				<span class="needle"><b></b></span>
+			</div>
+			<input type="range" min={FIRST} max={LAST} value={START} aria-label={t.yourYear} autocomplete="off" />
+		</div>
+
+		<div class="panel">
+			<div class="play">
+				<p class="up-to">{t.upTo.replace('{points}', new Intl.NumberFormat(numberLocale).format(maxPoints(1)))}</p>
+				<div class="controls">
+					<button class="step" type="button" data-step="-1" aria-label={t.earlier}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+					<button class="button lock" type="button" data-umami-event="round-play" data-umami-event-locale={locale}>{t.lock.replace('{year}', String(START))}</button>
+					<button class="step" type="button" data-step="1" aria-label={t.later}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg></button>
+				</div>
+			</div>
+			<div class="result">
+				<p class="off"></p>
+				<p class="points"></p>
+				<p class="guessed"></p>
+				<button class="button next" type="button" data-umami-event="round-next" data-umami-event-locale={locale}>{t.next}</button>
+			</div>
+			<div class="end">
+				<p>{t.end}</p>
+				<div class="end-actions">
+					<button class="button again" type="button">{t.again}</button>
+					<AppStoreBadge locale={locale} source="hero-end" />
+				</div>
+			</div>
+		</div>
+	</div>
+	<p class="visually-hidden live" aria-live="polite"></p>
+</div>
+
+<noscript>
+	<style is:inline>
+		.round .hint:not([data-state='open']), .round .panel, .round input { display: none !important; }
+		.round .hints { grid-auto-rows: auto !important; align-content: start; }
+	</style>
+</noscript>
+
+<script>
+	import { maxPoints, score } from '../game/score.ts';
+
+	const root = document.querySelector<HTMLElement>('.round')!;
+	const { locale, start, rounds, t, total, seeTotal } = JSON.parse(root.dataset.config!);
+	const $ = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+	const number = new Intl.NumberFormat(locale);
+	const hints = [...root.querySelectorAll<HTMLElement>('.hint')];
+	const slider = $<HTMLInputElement>('input');
+	const ruler = $('.ruler');
+	const lock = $('.lock');
+	const next = $('.next');
+	const first = Number(slider.min);
+	const span = Number(slider.max) - first;
+
+	let round = 0;
+	let open = 1;
+	let sum = 0;
+	let timer = 0;
+
+	const place = (year: number) => String((year - first) / span);
+	const showYear = (year: number) => {
+		$('.number').textContent = $('.needle b').textContent = String(year);
+		ruler.style.setProperty('--at', place(year));
+	};
+
+	function guessChanged() {
+		showYear(slider.valueAsNumber);
+		lock.textContent = t.lock.replace('{year}', slider.value);
+	}
+
+	function showHints() {
+		hints.forEach((hint, i) => {
+			const isOpen = i < open;
+			hint.dataset.state = isOpen ? 'open' : i === open ? 'next' : 'later';
+			hint.querySelector('.category')!.textContent = isOpen ? rounds[round].hints[i].category : '';
+			hint.querySelector('.text')!.textContent = isOpen ? rounds[round].hints[i].text : '';
+			const opener = hint.querySelector('button');
+			if (opener) opener.disabled = i !== open;
+		});
+		$('.up-to').textContent = t.upTo.replace('{points}', number.format(maxPoints(open)));
+	}
+
+	/** Calls `step` with 0 to 1 on each frame, eased out like cubic-bezier(0.16, 1, 0.3, 1). */
+	function animate(duration: number, step: (progress: number) => void, done?: () => void) {
+		const begin = performance.now();
+		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const frame = (now: number) => {
+			const time = still ? 1 : Math.min(1, Math.max(0, now - begin) / duration);
+			step(time === 1 ? 1 : 1 - 2 ** (-10 * time));
+			if (time < 1) timer = requestAnimationFrame(frame);
+			else done?.();
+		};
+		timer = requestAnimationFrame(frame);
+	}
+
+	function startRound() {
+		cancelAnimationFrame(timer);
+		open = 1;
+		slider.disabled = false;
+		slider.value = String(start);
+		root.dataset.view = 'play';
+		delete root.dataset.exact;
+		$('.caption').textContent = t.yourYear;
+		$('.live').textContent = '';
+		showHints();
+		guessChanged();
+		hints[0].querySelector<HTMLElement>('.body')!.focus();
+	}
+
+	function reveal() {
+		const guess = slider.valueAsNumber;
+		const { year } = rounds[round];
+		const off = Math.abs(guess - year);
+		const points = score(off, open);
+		const offText = off === 0 ? t.exact : off === 1 ? t.yearOff : t.yearsOff.replace('{n}', off);
+		const pointsText = (value: number) => t.points.replace('{points}', number.format(value));
+		const guessed = t.guessed.replace('{year}', guess);
+
+		sum += points;
+		open = 3;
+		showHints();
+		slider.disabled = true;
+		root.dataset.view = 'result';
+		root.toggleAttribute('data-exact', off === 0);
+		ruler.dataset.side = guess < year ? 'before' : 'after';
+		ruler.style.setProperty('--guess', place(guess));
+		ruler.style.setProperty('--off', String((year - guess) / span));
+		$('.guess b').textContent = String(guess);
+		$('.caption').textContent = t.correctYear;
+		$('.off').textContent = offText;
+		$('.guessed').textContent = guessed;
+		$('.points').textContent = pointsText(0);
+		next.textContent = round === rounds.length - 1 ? seeTotal : t.next;
+		next.focus({ preventScroll: true });
+		// The hints that open above can push the answer out of the screen.
+		$('.stage').scrollIntoView({ block: 'nearest' });
+
+		animate(450, (p) => showYear(Math.round(guess + (year - guess) * p)), () => {
+			$('.live').textContent = `${t.correctYear}: ${year}. ${offText}. ${pointsText(points)}. ${guessed}.`;
+			animate(700, (p) => ($('.points').textContent = pointsText(Math.round(points * p))));
+		});
+	}
+
+	function end() {
+		cancelAnimationFrame(timer);
+		root.dataset.view = 'end';
+		delete root.dataset.exact;
+		$('.caption').textContent = total;
+		$('.live').textContent = `${total}: ${number.format(sum)}. ${t.end}`;
+		$('.again').focus();
+		animate(900, (p) => ($('.number').textContent = number.format(Math.round(sum * p))));
+	}
+
+	slider.addEventListener('input', guessChanged);
+	root.querySelectorAll<HTMLElement>('.step').forEach((button) =>
+		button.addEventListener('click', () => {
+			slider.valueAsNumber += Number(button.dataset.step);
+			guessChanged();
+		}),
+	);
+	hints.forEach((hint) =>
+		hint.querySelector('button')?.addEventListener('click', () => {
+			open += 1;
+			showHints();
+			hint.querySelector<HTMLElement>('.body')!.focus({ preventScroll: true });
+		}),
+	);
+	lock.addEventListener('click', reveal);
+	next.addEventListener('click', () => {
+		round += 1;
+		if (round < rounds.length) startRound();
+		else end();
+	});
+	$('.again').addEventListener('click', () => {
+		round = sum = 0;
+		startRound();
+	});
+	// A reload keeps nothing: the slider can hold an old value.
+	slider.valueAsNumber = start;
+</script>
+
+<style>
+	/* The hero's grid places the hints and the stage. */
+	.round {
+		display: contents;
+	}
+
+	.hints {
+		grid-area: hints;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.625rem;
+		list-style: none;
+	}
+
+	.hint {
+		position: relative;
+		overflow: hidden;
+		padding: 0.8rem 1rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: rgb(22 18 31 / 0.94);
+	}
+
+	.hint[data-state='open'],
+	.hint[data-state='next']:last-child {
+		grid-column: 1 / -1;
+	}
+
+	.hint[data-state='next'] {
+		border-color: var(--cyan);
+		color: var(--cyan);
+	}
+
+	.hint[data-state='next']:hover {
+		background: color-mix(in srgb, var(--cyan) 12%, var(--card));
+	}
+
+	.hint:has(.opener:focus-visible) {
+		outline: 3px solid var(--violet-light);
+		outline-offset: 3px;
+	}
+
+	.hint[data-state='later'] {
+		color: var(--text-secondary);
+	}
+
+	/* The button fills the card, so the whole card is the target. */
+	.opener {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0 1rem;
+		width: 100%;
+		padding-bottom: 1.75rem;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		line-height: 1.4;
+		text-align: start;
+		outline: none;
+	}
+
+	.opener::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.opener:disabled {
+		cursor: default;
+	}
+
+	.cost {
+		color: var(--text);
+		font-weight: 400;
+	}
+
+	[data-state='open'] .opener,
+	[data-state='later'] :is(.show, .cost),
+	[data-state='next'] .closed,
+	.hint:not([data-state='open']) .body {
+		display: none;
+	}
+
+	.dust {
+		position: absolute;
+		left: 1rem;
+		top: calc(100% - 2.1rem);
+		width: calc(100% - 2rem);
+		pointer-events: none;
+	}
+
+	[data-state='later'] .dust {
+		opacity: 0.45;
+	}
+
+	[data-state='open'] .dust {
+		color: var(--cyan);
+	}
+
+	[data-state='open'] .dust use {
+		animation: blow 0.5s calc(var(--i) * 70ms) ease-out both;
+	}
+
+	@keyframes blow {
+		to {
+			transform: translate(56px, -14px);
+			opacity: 0;
+		}
+	}
+
+	.body {
+		outline-offset: 0.5rem;
+	}
+
+	.hint:not(:first-child) .body {
+		animation: come-out 0.5s 0.12s ease-out both;
+	}
+
+	@keyframes come-out {
+		from {
+			opacity: 0;
+		}
+	}
+
+	.label {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		color: var(--violet-light);
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+
+	.text {
+		margin-top: 0.125rem;
+		line-height: 1.4;
+	}
+
+	.stage {
+		grid-area: stage;
+		display: grid;
+		grid-template: 'year' 'ruler' 'panel' / minmax(0, 1fr);
+	}
+
+	.year {
+		grid-area: year;
+		position: relative;
+		width: fit-content;
+		margin-top: 0.5rem;
+	}
+
+	.caption {
+		color: var(--text);
+		font-weight: 500;
+	}
+
+	.number {
+		font-size: min(35vw, 15rem);
+		font-weight: 800;
+		font-variant-numeric: tabular-nums;
+		line-height: 0.86;
+		letter-spacing: -0.045em;
+		margin-left: -0.05em;
+		white-space: nowrap;
+	}
+
+	[data-view='end'] .number {
+		font-size: min(31vw, 15rem);
+	}
+
+	.seal {
+		position: absolute;
+		top: 4%;
+		right: -9%;
+		width: 24%;
+		opacity: 0;
+		transform: rotate(-12deg);
+	}
+
+	[data-exact] .seal {
+		opacity: 1;
+		animation: stamp 0.4s 0.3s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+	}
+
+	@keyframes stamp {
+		from {
+			opacity: 0;
+			transform: scale(2.4) rotate(8deg);
+		}
+	}
+
+	/* The middle of the 40px thumb is on the first tick at one end and on the last at the other. */
+	.ruler {
+		--thumb: 2.5rem;
+		grid-area: ruler;
+		position: relative;
+		height: 5.5rem;
+	}
+
+	.track {
+		position: absolute;
+		inset: 0;
+		container-type: inline-size;
+	}
+
+	/* The base line runs across the whole page. */
+	.track::before {
+		content: '';
+		position: absolute;
+		top: 1.75rem;
+		left: calc(50% - 50vw);
+		width: 100vw;
+		height: 2px;
+		background: var(--violet);
+	}
+
+	.ticks {
+		position: absolute;
+		top: 1.75rem;
+		width: 100%;
+		height: 1.5rem;
+		overflow: visible;
+		stroke: var(--text-secondary);
+		stroke-width: 1.5;
+	}
+
+	.ticks .one {
+		opacity: 0.55;
+	}
+
+	/* The ticks around the needle are lit and longer. */
+	.near {
+		height: 2rem;
+		stroke: var(--violet-light);
+		stroke-width: 2;
+		clip-path: inset(-4px calc(95.5% - var(--at) * 100%) -4px calc(var(--at) * 100% - 4.5%));
+	}
+
+	.near .one {
+		opacity: 1;
+	}
+
+	.decade-label {
+		position: absolute;
+		top: 3.75rem;
+		left: calc(var(--at) * 100%);
+		transform: translateX(-50%);
+		color: var(--text-secondary);
+		font-size: 0.8125rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.needle,
+	.guess {
+		position: absolute;
+		top: 1.75rem;
+		left: 0;
+		transform: translateX(calc(var(--at) * 100cqw));
+	}
+
+	.needle::before {
+		content: '';
+		position: absolute;
+		left: -2px;
+		top: -0.9rem;
+		width: 4px;
+		height: 2.9rem;
+		border-radius: 2px;
+		background: var(--text);
+	}
+
+	.needle::after {
+		content: '';
+		position: absolute;
+		left: -14px;
+		top: -13px;
+		width: 28px;
+		height: 28px;
+		border: 7px solid var(--text);
+		border-radius: 50%;
+		background: var(--violet);
+	}
+
+	.guess {
+		transform: translateX(calc(var(--guess, 0) * 100cqw));
+	}
+
+	.guess::after {
+		content: '';
+		position: absolute;
+		left: -9px;
+		top: -8px;
+		width: 18px;
+		height: 18px;
+		border: 4px solid var(--violet-light);
+		border-radius: 50%;
+		background: var(--bg);
+	}
+
+	/* The two years stand on the outer sides, so they never touch each other. */
+	.needle b,
+	.guess b {
+		position: absolute;
+		top: -2.4rem;
+		left: 3px;
+		font-size: 1.0625rem;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+	}
+
+	.guess b {
+		color: var(--violet-light);
+	}
+
+	.distance {
+		position: absolute;
+		top: calc(1.75rem - 2px);
+		left: 0;
+		width: 100%;
+		height: 6px;
+		background: var(--violet-light);
+		transform-origin: left;
+		transform: translateX(calc(var(--guess, 0) * 100cqw)) scaleX(var(--off, 0));
+	}
+
+	.round:not([data-view='result']) :is(.guess, .distance, .needle b),
+	[data-exact] :is(.guess, .needle b),
+	[data-view='end'] :is(.needle, .near) {
+		display: none;
+	}
+
+	[data-view='end'] .ruler {
+		opacity: 0.4;
+	}
+
+	[data-view='result'] .distance {
+		animation: grow 0.45s var(--ease) backwards;
+	}
+
+	@keyframes grow {
+		from {
+			transform: translateX(calc(var(--guess, 0) * 100cqw)) scaleX(0);
+		}
+	}
+
+	[data-side='before'] .guess b,
+	[data-side='after'] .needle b {
+		left: auto;
+		right: 3px;
+	}
+
+	/* A guess at an end of the timeline keeps its year on the screen. */
+	[data-side='before'] .guess b {
+		transform: translateX(max(0px, 2rem - var(--guess) * 100cqw));
+	}
+
+	[data-side='after'] .guess b {
+		transform: translateX(min(0px, (1 - var(--guess)) * 100cqw - 2rem));
+	}
+
+	input {
+		appearance: none;
+		position: absolute;
+		inset: 0 calc(var(--thumb) / -2);
+		width: calc(100% + var(--thumb));
+		height: 100%;
+		background: none;
+		cursor: pointer;
+		/* A finger that moves up or down scrolls the page. */
+		touch-action: pan-y;
+	}
+
+	input:disabled {
+		cursor: default;
+	}
+
+	input::-webkit-slider-thumb {
+		appearance: none;
+		width: var(--thumb);
+		height: 5.5rem;
+		cursor: grab;
+	}
+
+	input::-moz-range-thumb {
+		width: var(--thumb);
+		height: 5.5rem;
+		border: 0;
+		background: none;
+		cursor: grab;
+	}
+
+	input:active::-webkit-slider-thumb {
+		cursor: grabbing;
+	}
+
+	.panel {
+		grid-area: panel;
+	}
+
+	.play,
+	.result,
+	.end {
+		display: none;
+	}
+
+	[data-view='play'] .play,
+	[data-view='end'] .end {
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.up-to {
+		font-weight: 500;
+	}
+
+	.controls {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.lock {
+		padding-inline: 0.75rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.step {
+		display: grid;
+		place-items: center;
+		width: 56px;
+		height: 56px;
+		border-radius: 50%;
+		background: var(--violet-light);
+		color: var(--bg);
+		transition: transform 0.25s var(--ease);
+	}
+
+	.step:active {
+		transform: scale(0.9);
+	}
+
+	.step svg {
+		width: 24px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3;
+		stroke-linecap: round;
+	}
+
+	[data-view='result'] .result {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: baseline;
+		gap: 0 1rem;
+	}
+
+	.off,
+	.points {
+		font-size: 1.375rem;
+		font-weight: 700;
+		line-height: 1.2;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.guessed {
+		grid-column: 1 / -1;
+	}
+
+	.next {
+		grid-column: 1 / -1;
+		margin-top: 0.75rem;
+	}
+
+	.end-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	@media (max-width: 59.99rem) {
+		.decade-label.odd,
+		.ticks .one,
+		.second {
+			display: none;
+		}
+
+		.number {
+			margin-bottom: 0.5rem;
+		}
+	}
+
+	@media (max-width: 23rem) {
+		.opener {
+			font-size: 0.8125rem;
+		}
+
+		.controls {
+			gap: 0.5rem;
+		}
+
+		.step {
+			width: 48px;
+			height: 48px;
+		}
+
+		.lock {
+			padding-inline: 0.5rem;
+		}
+	}
+
+	@media (min-width: 60rem) {
+		.hints {
+			grid-template-columns: 1fr;
+			grid-auto-rows: 1fr;
+			gap: 0.75rem;
+		}
+
+		.hint {
+			min-height: 7rem;
+			padding: 1rem 1.375rem;
+		}
+
+		.dust {
+			left: 1.375rem;
+			top: 2.9rem;
+			width: calc(100% - 2.75rem);
+		}
+
+		.stage {
+			grid-template: 'year panel' auto 'ruler ruler' auto / auto minmax(0, 1fr);
+			align-items: end;
+			column-gap: clamp(2rem, 5vw, 5rem);
+		}
+
+		.number,
+		[data-view='end'] .number {
+			font-size: min(20vw, 36vh, 21rem);
+		}
+
+		.panel {
+			padding-bottom: 1.5rem;
+		}
+
+		.up-to {
+			font-size: var(--step-1);
+			font-weight: 700;
+		}
+
+		/* The points are the reward, so they get a line of their own. */
+		[data-view='result'] .result {
+			grid-template-columns: 1fr;
+		}
+
+		.points {
+			order: -1;
+			font-size: clamp(2.5rem, 4.2vw, 4rem);
+			font-weight: 800;
+			letter-spacing: -0.03em;
+			line-height: 1.1;
+		}
+	}
+
+	/* A low laptop window still shows the lock button and the timeline. */
+	@media (min-width: 60rem) and (max-height: 50rem) {
+		.hint {
+			min-height: 6.25rem;
+			padding-block: 0.75rem;
+		}
+
+		.dust {
+			top: 2.6rem;
+		}
+
+		.number,
+		[data-view='end'] .number {
+			font-size: min(20vw, 31vh);
+		}
+
+		.points {
+			font-size: 2.5rem;
+		}
+	}
+</style>

@@ -13,37 +13,30 @@ export default {
     sectionTitle: 'Appen',
     screens: [
       {
-        file: 'sv-01_Guess.webp',
         alt: 'Rundskärmen: tre ledtrådar från samma år, en tidslinje att dra i och en knapp för att låsa ditt svar',
         caption: ['Tre ledtrådar. Ett år.', 'Varje extra ledtråd sänker ditt maximum'],
       },
       {
-        file: 'sv-02_Reveal.webp',
         alt: 'Avslöjandet: det rätta årtalet bredvid ditt svar, med åren du var ifrån',
         caption: ['Ju närmare, desto fler poäng', 'Prickar du rätt år?'],
       },
       {
-        file: 'sv-03_Result.webp',
         alt: 'Resultatskärmen: poäng per runda och exakta svar',
         caption: ['Spela i din egen takt', '5, 10 eller 20 rundor utan tidsgräns'],
       },
       {
-        file: 'sv-04_Daily.webp',
         alt: 'Daily 10-skärmen med de tio frågorna för dagen och din svit',
         caption: ['Daily 10', 'Tio frågor om dagen. Håll din svit.'],
       },
       {
-        file: 'sv-05_Leaderboard.webp',
         alt: 'Topplistan från Game Center med din plats och dina poäng',
         caption: ['Klättra på topplistan', 'Jämför dina poäng i Game Center'],
       },
       {
-        file: 'sv-06_Stats.webp',
         alt: 'Din statistik: poäng, exakta svar och ditt starkaste årtionde',
         caption: ['Hitta ditt starkaste årtionde', 'Följ dina poäng och exakta svar'],
       },
       {
-        file: 'sv-07_Start.webp',
         alt: 'Startskärmen: spela solo eller Daily 10, välj rundor och teman',
         caption: ['Hur väl minns du historien?', 'Spela offline, var som helst'],
       },
@@ -90,17 +83,6 @@ export default {
         title: 'Inget konto, ingen reklam',
         description: 'GuessWhen är gratis, utan reklam och utan köp. Ladda ned den och börja spela.',
       }
-    ],
-  },
-  perfectFor: {
-    title: 'Perfekt för',
-    items: [
-      'Tågresor och flygningar',
-      'En kort paus',
-      'Lugna kvällar i soffan',
-      'En daglig utmaning',
-      'Historieentusiaster',
-      'Musik-, film- och sportintresserade'
     ],
   },
   finalCta: {

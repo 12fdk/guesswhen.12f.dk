@@ -13,37 +13,30 @@ export default {
     sectionTitle: 'Appen',
     screens: [
       {
-        file: 'no-01_Guess.webp',
         alt: 'Rundeskjermen: tre hint fra det samme året, en tidslinje å dra i og en knapp for å låse svaret',
         caption: ['Tre hint. Ett år.', 'Hvert ekstra hint senker maksimum'],
       },
       {
-        file: 'no-02_Reveal.webp',
         alt: 'Avsløringen: det riktige årstallet ved siden av svaret ditt, med årene du var unna',
         caption: ['Jo nærmere, jo flere poeng', 'Treffer du riktig år?'],
       },
       {
-        file: 'no-03_Result.webp',
         alt: 'Resultatskjermen: poeng per runde og nøyaktige svar',
         caption: ['Spill i ditt eget tempo', '5, 10 eller 20 runder uten tidsgrense'],
       },
       {
-        file: 'no-04_Daily.webp',
         alt: 'Daily 10-skjermen med de ti spørsmålene for dagen og rekken din',
         caption: ['Daily 10', 'Ti spørsmål om dagen. Hold rekken i gang.'],
       },
       {
-        file: 'no-05_Leaderboard.webp',
         alt: 'Topplisten fra Game Center med plassen din og poengene dine',
         caption: ['Klatre på topplisten', 'Sammenlign poengene dine i Game Center'],
       },
       {
-        file: 'no-06_Stats.webp',
         alt: 'Statistikken din: poeng, nøyaktige svar og ditt sterkeste tiår',
         caption: ['Finn ditt sterkeste tiår', 'Følg poengene og de nøyaktige svarene'],
       },
       {
-        file: 'no-07_Start.webp',
         alt: 'Startskjermen: spill alene eller Daily 10, velg runder og temaer',
         caption: ['Hvor godt husker du historien?', 'Spill offline, hvor som helst'],
       },
@@ -90,17 +83,6 @@ export default {
         title: 'Ingen konto, ingen reklame',
         description: 'GuessWhen er gratis, uten reklame og uten kjøp. Last den ned og start å spille.',
       }
-    ],
-  },
-  perfectFor: {
-    title: 'Perfekt for',
-    items: [
-      'Togreiser og flyreiser',
-      'En kort pause',
-      'Rolige kvelder på sofaen',
-      'En daglig utfordring',
-      'Historieentusiaster',
-      'Musikk-, film- og sportsinteresserte'
     ],
   },
   finalCta: {

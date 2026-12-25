@@ -1,99 +1,111 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import LanguageSwitcher from './LanguageSwitcher.astro';
-import { getTranslation, defaultLocale } from '../i18n/index';
+import { getTranslation, pageUrl, defaultLocale } from '../i18n/index';
 
 interface Props {
-  locale?: string;
+	locale?: string;
 }
 
 const { locale = defaultLocale } = Astro.props;
 const t = getTranslation(locale).support;
-const path = locale === defaultLocale ? 'support/' : `${locale}/support/`;
 ---
 
 <Layout
-  title={t.meta.title}
-  description={t.meta.description}
-  locale={locale}
-  page="support"
-  canonical={`https://guesswhen.12f.dk/${path}`}
+	title={t.meta.title}
+	description={t.meta.description}
+	locale={locale}
+	page="support"
+	path="support/"
+	canonical={`https://guesswhen.12f.dk${pageUrl(locale, 'support/')}`}
 >
-  <main class="support">
-    <LanguageSwitcher locale={locale} currentPath="support/" />
-    <h1>{t.title}</h1>
+	<div class="support wrap">
+		<h1>{t.title}</h1>
 
-    <section>
-      <h2>{t.contactTitle}</h2>
-      <p>{t.contactText} <a href="mailto:guesswhen@12f.dk">guesswhen@12f.dk</a>.</p>
-    </section>
+		<section class="contact">
+			<h2>{t.contactTitle}</h2>
+			<p>{t.contactText}</p>
+			<a href="mailto:guesswhen@12f.dk">guesswhen@12f.dk</a>
+		</section>
 
-    <section>
-      <h2>{t.faqTitle}</h2>
-      {t.faq.map(item => (
-        <div class="faq-item">
-          <h3>{item.question}</h3>
-          <p set:html={item.answer} />
-        </div>
-      ))}
-    </section>
-  </main>
+		<section>
+			<h2>{t.faqTitle}</h2>
+			<div class="faq">
+				{t.faq.map(item => (
+					<div class="item">
+						<h3>{item.question}</h3>
+						<p set:html={item.answer} />
+					</div>
+				))}
+			</div>
+		</section>
+	</div>
 </Layout>
 
 <style>
-  .support {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 4rem 2rem;
-  }
+	.support {
+		padding-block: clamp(7rem, 11vw, 10rem) var(--section);
+	}
 
-  .support h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 3rem;
-    color: var(--text);
-  }
+	h1 {
+		font-size: var(--step-3);
+		font-weight: 900;
+	}
 
-  .support h2 {
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-top: 2rem;
-    margin-bottom: 1.5rem;
-    color: var(--text);
-  }
+	.contact {
+		margin-block: clamp(1.75rem, 3vw, 2.5rem) var(--section);
+		padding: clamp(1.5rem, 4vw, 3.5rem);
+		border-radius: var(--radius-slab);
+		background: var(--play);
+	}
 
-  .support h3 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: var(--text);
-  }
+	.contact h2 {
+		font-size: var(--step-1);
+	}
 
-  .support p {
-    color: var(--text-secondary);
-    line-height: 1.7;
-    margin-bottom: 1rem;
-  }
+	.contact p {
+		margin-top: 0.4rem;
+	}
 
-  .support a {
-    color: var(--violet-light);
-  }
+	.contact a {
+		display: inline-block;
+		margin-top: clamp(1rem, 2.5vw, 2rem);
+		padding-block: 0.25rem;
+		color: #fff;
+		font-size: clamp(1.45rem, 0.2rem + 6.6vw, 5.75rem);
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.035em;
+		text-decoration-thickness: 0.05em;
+	}
 
-  .faq-item {
-    margin-bottom: 2rem;
-  }
+	.contact a:hover {
+		text-decoration-thickness: 0.09em;
+	}
 
-  @media (max-width: 768px) {
-    .support {
-      padding: 2rem 1rem;
-    }
+	.contact a:focus-visible {
+		outline-color: #fff;
+	}
 
-    .support h1 {
-      font-size: 2rem;
-    }
+	.faq {
+		margin-top: clamp(2rem, 4vw, 3.5rem);
+		columns: 2;
+		column-gap: clamp(2.5rem, 7vw, 7rem);
+	}
 
-    .support h2 {
-      font-size: 1.25rem;
-    }
-  }
+	.item {
+		padding-bottom: 2.75rem;
+		break-inside: avoid;
+	}
+
+	.item p {
+		max-width: 54ch;
+		margin-top: 0.6rem;
+		color: var(--text-secondary);
+	}
+
+	@media (max-width: 52rem) {
+		.faq {
+			columns: 1;
+		}
+	}
 </style>

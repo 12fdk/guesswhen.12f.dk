@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import UmamiEvent from '../UmamiEvent.astro';
+import keyart from '../../assets/art/keyart.webp';
+import { getTranslation, pageUrl } from '../../i18n/index';
+
+const { locale } = Astro.props;
+const t = getTranslation(locale);
+// `art` is the part of the key art to show, across and down: microphone, rocket and moon, pharaoh.
+const occasions = [
+	{ target: 'game-night', page: t.gameNightPage, art: '--x: 1; --y: -69%' },
+	{ target: 'birthday', page: t.birthdayPage, art: '--x: 1; --y: -9%' },
+	{ target: 'family', page: t.familyPage, art: '--x: 0.2; --y: -13.5%' },
+];
+---
+
+<section class="wrap">
+	<h2>{t.howToPlay.useCaseIntro.replace(/:$/, '')}</h2>
+	<ul>
+		{occasions.map(({ target, page, art }) => (
+			<li>
+				<UmamiEvent event="use-case-click" data={{ locale, target }}>
+					<a href={pageUrl(locale, `games/${target}/`)}>
+						<div class="art"><Image src={keyart} alt="" style={art} /></div>
+						<strong>{page.title}</strong>
+						<span>{page.lead}</span>
+					</a>
+				</UmamiEvent>
+			</li>
+		))}
+	</ul>
+</section>
+
+<style>
+	section {
+		padding-block: 0 var(--section);
+	}
+
+	ul {
+		display: grid;
+		gap: 0.75rem;
+		margin-top: clamp(2.5rem, 4vw, 4rem);
+		list-style: none;
+	}
+
+	a {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1.6fr 1fr 21%;
+		align-items: center;
+		gap: 1rem clamp(1.5rem, 3vw, 3rem);
+		padding: clamp(1.75rem, 3.6vw, 3.5rem) clamp(1.5rem, 3.6vw, 3.5rem);
+		border-radius: var(--radius-slab);
+		background: var(--card);
+		color: var(--text);
+		text-decoration: none;
+		overflow: hidden;
+		isolation: isolate;
+	}
+
+	.art {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: 27%;
+		overflow: hidden;
+		mask-image: linear-gradient(90deg, transparent, #000 50%);
+		/* The black of the picture disappears in the colour of the row. */
+		mix-blend-mode: screen;
+	}
+
+	img {
+		position: absolute;
+		top: 50%;
+		--width: max(50rem, 100%);
+		left: calc((100% - var(--width)) * var(--x));
+		width: var(--width);
+		max-width: none;
+		transform: translateY(var(--y));
+	}
+
+	/* On hover the row becomes the app's Play button. */
+	a::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--play);
+		opacity: 0;
+		transition: opacity 0.3s var(--ease);
+	}
+
+	a:hover::before,
+	a:focus-visible::before {
+		opacity: 1;
+	}
+
+	a:focus-visible {
+		border-radius: var(--radius-slab);
+	}
+
+	strong {
+		font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+		font-weight: 800;
+		line-height: 1.05;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+		text-decoration: underline;
+		text-decoration-color: var(--violet);
+		text-decoration-thickness: 0.07em;
+		text-underline-offset: 0.16em;
+	}
+
+	a:hover strong,
+	a:focus-visible strong {
+		text-decoration-color: currentColor;
+	}
+
+	@media (max-width: 64rem) {
+		.art {
+			inset: 0 0 auto;
+			width: auto;
+			height: 12rem;
+			mask-image: linear-gradient(#000 50%, transparent);
+		}
+
+		a {
+			grid-template-columns: minmax(0, 1fr);
+			padding-top: 11rem;
+		}
+	}
+</style>

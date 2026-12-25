@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getUi } from '../i18n/ui';
+
+const t = getUi('en').notFound;
+---
+
+<Layout title={`${t.title} | GuessWhen`} description={t.text} locale="en" noindex>
+	<div class="wrap">
+		<h1>{t.title}</h1>
+		<p>{t.text}</p>
+		<a class="button" href="/en/">{t.action}</a>
+	</div>
+	<div class="timeline" aria-hidden="true">
+		<div class="years"><span>403</span><strong>404</strong><span>405</span></div>
+	</div>
+</Layout>
+
+<style>
+	.wrap {
+		padding-top: clamp(8rem, 13vw, 11rem);
+	}
+
+	h1 {
+		max-width: 16ch;
+		font-size: var(--step-3);
+		font-weight: 900;
+	}
+
+	p {
+		margin-block: 1.25rem 2rem;
+		font-size: var(--step-1);
+		color: var(--text-secondary);
+	}
+
+	.timeline {
+		position: relative;
+		overflow: hidden;
+		margin-top: clamp(3rem, 6vw, 5rem);
+		padding-bottom: clamp(7rem, 9vw, 8rem);
+	}
+
+	/* The ruler of the game, with the needle on a year that has no page. */
+	.timeline::before {
+		content: '';
+		position: absolute;
+		inset: auto 0 2.5rem;
+		height: 1.5rem;
+		background: repeating-linear-gradient(90deg, var(--border) 0 2px, transparent 2px 1rem) 50% 0;
+	}
+
+	.timeline::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		bottom: 2.5rem;
+		width: 4px;
+		height: 3.5rem;
+		margin-left: -2px;
+		border-radius: 2px;
+		background: var(--violet-light);
+	}
+
+	.years {
+		display: flex;
+		justify-content: center;
+		gap: 6vw;
+		font-size: 31vw;
+		font-weight: 900;
+		font-variant-numeric: tabular-nums;
+		line-height: 0.85;
+		letter-spacing: 0;
+	}
+
+	.years span {
+		color: var(--border);
+	}
+</style>

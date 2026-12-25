@@ -13,37 +13,30 @@ export default {
     sectionTitle: 'Die App',
     screens: [
       {
-        file: 'de-01_Guess.webp',
         alt: 'Der Runden-Bildschirm: drei Hinweise aus demselben Jahr, eine Zeitleiste zum Ziehen und eine Taste, um deine Antwort festzulegen',
         caption: ['Drei Hinweise. Ein Jahr.', 'Jeder weitere Hinweis senkt dein Maximum'],
       },
       {
-        file: 'de-02_Reveal.webp',
         alt: 'Die Enthüllung: das richtige Jahr neben deiner Antwort, mit den Jahren, die daneben liegen',
         caption: ['Je näher dran, desto mehr Punkte', 'Triffst du das genaue Jahr?'],
       },
       {
-        file: 'de-03_Result.webp',
         alt: 'Der Ergebnis-Bildschirm: Punkte pro Runde und exakte Antworten',
         caption: ['Spiel in deinem Tempo', '5, 10 oder 20 Runden ohne Zeitlimit'],
       },
       {
-        file: 'de-04_Daily.webp',
         alt: 'Der Daily-10-Bildschirm mit den zehn Fragen des Tages und deiner Serie',
         caption: ['Daily 10', 'Zehn Fragen am Tag. Halte deine Serie.'],
       },
       {
-        file: 'de-05_Leaderboard.webp',
         alt: 'Die Game-Center-Bestenliste mit deinem Platz und deinen Punkten',
         caption: ['Klettere in der Bestenliste', 'Vergleiche deine Punkte im Game Center'],
       },
       {
-        file: 'de-06_Stats.webp',
         alt: 'Deine Statistik: Punkte, exakte Antworten und dein stärkstes Jahrzehnt',
         caption: ['Finde dein stärkstes Jahrzehnt', 'Verfolge Punkte und exakte Antworten'],
       },
       {
-        file: 'de-07_Start.webp',
         alt: 'Der Start-Bildschirm: allein spielen oder Daily 10, Runden und Themen wählen',
         caption: ['Bist du fit in Geschichte?', 'Spiel offline, wo du willst'],
       },
@@ -92,17 +85,6 @@ export default {
       }
     ],
   },
-  perfectFor: {
-    title: 'Perfekt für',
-    items: [
-      'Zugfahrten und Flüge',
-      'Eine kurze Pause',
-      'Ruhige Abende auf dem Sofa',
-      'Eine tägliche Herausforderung',
-      'Geschichtsbegeisterte',
-      'Fans von Musik, Film und Sport'
-    ],
-  },
   finalCta: {
     title: 'Wie gut kennst du die Geschichte?',
     description: 'Spiele GuessWhen und sieh, wie nah du herankommst.',
@@ -113,7 +95,7 @@ export default {
       description: 'Trainiere für den Quizabend mit GuessWhen, einem kostenlosen Singleplayer-Quiz über Geschichte, Musik, Film und Sport. Vergleiche dein Daily-10-Ergebnis mit dem deiner Freunde.',
     },
     title: 'Aufwärmen für den Quizabend',
-    lead: 'GuessWhen ist ein Jahresquiz für einen Spieler. Nutze es, um für den Quizabend zu trainieren, und vergleicht dein Ergebnis mit dem deiner Freunde.',
+    lead: 'GuessWhen ist ein Jahresquiz für einen Spieler. Nutze es, um für den Quizabend zu trainieren, und vergleiche dein Ergebnis mit dem deiner Freunde.',
     whyTitle: 'Warum es gutes Training ist',
     whyText: 'Jede Runde stellt dieselbe Frage: Welches Jahr war es? Die Hinweise kommen aus Geschichte, Musik, Film, Sport und Popkultur. Je näher du dran bist, desto mehr Punkte bekommst du, also zählt auch eine gute Schätzung.',
     howTitle: 'So funktioniert es',
@@ -197,7 +179,7 @@ export default {
       description: 'Ein kostenloses Jahresquiz ohne Werbung und ohne Konto. Jedes Familienmitglied spielt Daily 10 auf seinem eigenen Gerät, und dann vergleicht ihr die Ergebnisse.',
     },
     title: 'Ein Geschichtsquiz für die Familie',
-    lead: 'Jeder in der Familie bekommt dieselben zehn Fragen in Daily 10. Spiele auf deinem eigenen Gerät und vergleicht die Ergebnisse beim Abendessen.',
+    lead: 'Jeder in der Familie bekommt dieselben zehn Fragen in Daily 10. Spiele auf deinem eigenen Gerät und vergleiche die Ergebnisse beim Abendessen.',
     whyTitle: 'Warum es über Generationen hinweg funktioniert',
     whyText: 'Manche erinnern sich an die Jahre, andere kennen die Songs. GuessWhen ist ein Quiz für einen Spieler, aber die Fragen geben dir danach etwas, über das du reden kannst. Es hat keine Werbung, keine Käufe und kein Konto.',
     howTitle: 'So funktioniert es',

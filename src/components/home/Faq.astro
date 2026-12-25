@@ -1,0 +1,95 @@
+---
+import { getTranslation, pageUrl } from '../../i18n/index';
+import { getUi } from '../../i18n/ui';
+
+const { locale } = Astro.props;
+const { faq } = getTranslation(locale).support;
+const { faqTitle, allQuestions } = getUi(locale);
+// Cost, players, points, offline, data.
+const questions = [1, 2, 3, 7, 11].map(i => faq[i]);
+---
+
+<section class="wrap">
+	<div>
+		<h2>{faqTitle}</h2>
+		<a class="all" href={pageUrl(locale, 'support/')}>{allQuestions}</a>
+	</div>
+	<div>
+		{questions.map(({ question, answer }) => (
+			<details>
+				<summary>{question}</summary>
+				<p set:html={answer} />
+			</details>
+		))}
+	</div>
+</section>
+
+<style>
+	section {
+		display: grid;
+		grid-template-columns: 1fr 1.35fr;
+		align-items: start;
+		gap: 2.5rem clamp(2rem, 6vw, 6rem);
+		padding-bottom: var(--section);
+	}
+
+	.all {
+		display: inline-block;
+		margin-top: 1rem;
+		padding-block: 0.6rem;
+		font-weight: 600;
+	}
+
+	details {
+		border-bottom: 2px solid var(--border);
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding-block: 1.35rem;
+		font-size: var(--step-1);
+		font-weight: 700;
+		line-height: 1.25;
+		cursor: pointer;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary:hover {
+		color: var(--violet-light);
+	}
+
+	/* Plus, and minus when the answer is open. */
+	summary::after {
+		content: '';
+		flex: none;
+		width: 1.1rem;
+		height: 1.1rem;
+		background:
+			linear-gradient(currentColor 0 0) center / 100% 3px no-repeat,
+			linear-gradient(currentColor 0 0) center / 3px 100% no-repeat;
+		color: var(--violet-light);
+		transition: transform 0.3s var(--ease);
+	}
+
+	details[open] summary::after {
+		background-size: 100% 3px, 0 0;
+		transform: rotate(180deg);
+	}
+
+	p {
+		max-width: 40rem;
+		padding: 0 2.5rem 1.75rem 0;
+	}
+
+	@media (max-width: 52rem) {
+		section {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

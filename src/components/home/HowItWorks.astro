@@ -1,0 +1,189 @@
+---
+import Screen from './Screen.astro';
+import { getTranslation } from '../../i18n/index';
+import { getUi } from '../../i18n/ui';
+
+const { locale } = Astro.props;
+const { title, features: [hints, closer] } = getTranslation(locale).howToPlay;
+const { hint, points } = getUi(locale).game;
+const number = new Intl.NumberFormat(locale === 'no' ? 'nb' : locale, { useGrouping: 'always' } as Intl.NumberFormatOptions);
+// "{points} points" without the number: the numeral stands alone in the large size.
+const unit = points.replace('{points}', '').trim();
+---
+
+<section id="how">
+	<div class="wrap">
+		<h2>{title}</h2>
+
+		<div class="hints">
+			<div class="text">
+				<h3>{hints.title}</h3>
+				<p>{hints.description}</p>
+			</div>
+			<ol>
+				{[1000, 750, 500].map((max, i) => (
+					<li style={`--share: ${max / 1000}`}>
+						<strong>{number.format(max)}</strong>{' '}
+						<span><span class="visually-hidden">{unit}, </span>{hint.replace('{n}', String(i + 1))}</span>
+					</li>
+				))}
+			</ol>
+			<div class="phone"><Screen locale={locale} screen="guess" sizes="(max-width: 52rem) 78vw, 400px" /></div>
+		</div>
+
+		<div class="closer">
+			<div class="phone"><Screen locale={locale} screen="reveal" sizes="(max-width: 52rem) 78vw, 400px" /></div>
+			<div class="text">
+				<h3>{closer.title}</h3>
+				<p>{closer.description}</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	section {
+		padding-block: var(--section);
+		overflow-x: clip;
+	}
+
+	h2 {
+		font-size: var(--step-3);
+	}
+
+	h3 {
+		font-size: var(--step-2);
+		font-weight: 800;
+		line-height: 1.05;
+		letter-spacing: -0.025em;
+	}
+
+	.text p {
+		max-width: 34rem;
+		margin-top: 1.25rem;
+		font-size: var(--step-1);
+		line-height: 1.45;
+	}
+
+	.phone {
+		width: min(78vw, 25rem);
+	}
+
+	.hints {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 5vw, 6rem);
+		margin-top: clamp(2.5rem, 5vw, 5rem);
+	}
+
+	.hints .phone {
+		grid-area: 1 / 2 / 3 / 3;
+	}
+
+	ol {
+		--full: min(15.5vw, 15.5rem);
+		list-style: none;
+		align-self: end;
+	}
+
+	/* The first column is as wide as 1,000 in the full size. */
+	li {
+		display: grid;
+		grid-template-columns: calc(var(--full) * 2.88) auto;
+		justify-content: start;
+		align-items: baseline;
+		gap: 1.5rem;
+	}
+
+	/* The numerals are drawn to scale: 750 points is 75 % of the size of 1,000. */
+	strong {
+		font-size: calc(var(--full) * var(--share));
+		font-weight: 900;
+		line-height: 0.9;
+		letter-spacing: -0.045em;
+		font-variant-numeric: tabular-nums;
+	}
+
+	li + li {
+		margin-top: 0.75rem;
+	}
+
+	li:nth-child(2) strong {
+		color: var(--violet-light);
+	}
+
+	li:nth-child(3) strong {
+		color: var(--violet);
+	}
+
+	li > span {
+		font-size: var(--step-1);
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.closer {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(2rem, 7vw, 8rem);
+		margin-top: clamp(4rem, 8vw, 8rem);
+	}
+
+	@supports (animation-timeline: view()) {
+		@media (prefers-reduced-motion: no-preference) {
+			/* Each number starts at the size of the one above it and shrinks to its own value. */
+			li + li strong {
+				transform-origin: 0 80%;
+				animation: shrink linear both;
+				animation-timeline: view();
+				animation-range: entry 60% cover 45%;
+			}
+
+			li:nth-child(2) strong {
+				--from: 1.333;
+			}
+
+			li:nth-child(3) strong {
+				--from: 1.5;
+			}
+		}
+	}
+
+	@keyframes shrink {
+		from {
+			transform: scale(var(--from));
+		}
+	}
+
+	@media (max-width: 52rem) {
+		.hints,
+		.closer {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.hints .phone {
+			grid-area: auto;
+		}
+
+		.phone {
+			justify-self: center;
+		}
+
+		.closer .text {
+			order: -1;
+		}
+
+		ol {
+			--full: 21vw;
+		}
+
+		li {
+			gap: 0.75rem;
+		}
+
+		li > span {
+			font-size: var(--step-0);
+		}
+	}
+</style>

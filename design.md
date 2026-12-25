@@ -1,63 +1,11 @@
-# GuessWhen Landing Page - Design Decisions
+# GuessWhen website: design
 
-## Brand Identity
-**Name**: WHEN? (GuessWhen)
-**Concept**: Guess-the-year quiz for one player
-**Tagline**: "3 hints. 1 year. How close can you get?"
-**Positioning**: Social trivia game for game nights, birthdays, and parties
+The brand is the app's: see `DESIGN.md` in the app repository. Tokens are in `src/styles/global.css`.
 
-## Color Palette
-Directly from the iOS app theme (GuessWhen/Views/Theme.swift):
-
-| Token | Hex | Usage |
-|-------|-----|-------|
-| Background | #0E0B15 | Page background |
-| Card | #16121F | Card backgrounds, elevated surfaces |
-| Border | #30263F | Card borders, dividers |
-| Primary Violet | #A855F7 | Accent color, question mark in logo |
-| Light Violet | #D0A6FF | Primary buttons, highlights |
-| Secondary Text | #A89BB8 | Muted text, descriptions |
-| Primary Text | #F8F6FA | Main text content |
-
-## Typography
-- **Font Family**: System font stack (SF Pro Rounded for iOS consistency)
-- **Logo**: Bold weight (900) with "WHEN" in white, "?" in violet
-- **Headings**: Bold, large scale for impact
-- **Body**: Readable size with secondary color for descriptions
-
-## Design Principles
-- Dark mode aesthetic (matches app experience)
-- High contrast for readability
-- Rounded cards (18px border radius)
-- Generous spacing (20px+ padding)
-- Minimal, focused design
-- No ads, no clutter
-
-## Visual Elements
-- **Logo**: Large "WHEN?" with violet question mark
-- **Timeline motif**: Emphasize the year/time slider concept
-- **Card-based layout**: Consistent with app UI
-- **Gradient accents**: Subtle violet gradients for depth
-
-## Content Structure
-1. Hero section with logo and tagline
-2. App store badges (iOS first)
-3. Feature highlights from App Store description
-4. Visual mockup/screenshots placeholder
-5. CTA to download
-
-## Technical Decisions
-- **Framework**: Astro (static site, fast loading)
-- **Styling**: Inline CSS with design tokens
-- **Responsive**: Mobile-first approach
-- **Performance**: No heavy JS, minimal dependencies
-- **Hosting**: GitHub Pages
-
-## App Features to Highlight
-- Three-hint mystery format across categories
-- Timeline slider for guessing
-- Single player, with Daily 10: the same ten rounds for everyone
-- Completely offline
-- Progressive hint reveal
-- Share results
-- Questions from one country or the whole world, in six languages
+- **Idea:** the game's year timeline is the page. The hero is a real, playable round with a giant year. Everything after it is quieter.
+- **Colour:** near-black violet ground. Gradients mark a mode: `--play` for the game, `--daily` for Daily 10. Gold is for exact answers and records.
+- **Type:** Rubik only, 400 to 900. It is close to the app's rounded system font, is served from this site, and works in all six languages. Years and points are the illustrations: very large, weight 900.
+- **Artwork:** the app's key art, in the hero (top band), the last section (bottom band) and small crops. It is 852 px wide, so do not enlarge it far past 2x.
+- **Phones:** real screens in a silver frame, in the language of the page.
+- **Motion:** the round (roll, count, seal), the shrinking points and the flame. Nothing else moves by itself. Reduced motion turns it off.
+- **Not used:** labels above headings, icon cards, glow, gradient text, hover effects on things that are not links.

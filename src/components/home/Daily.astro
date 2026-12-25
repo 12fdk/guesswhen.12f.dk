@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import Screen from './Screen.astro';
+import outer from '../../assets/art/flame-outer.webp';
+import inner from '../../assets/art/flame-inner.webp';
+import { getTranslation } from '../../i18n/index';
+
+const { locale } = Astro.props;
+const daily = getTranslation(locale).howToPlay.features[2];
+---
+
+<section id="daily">
+	<div class="wrap">
+		<div class="text">
+			<div class="flame">
+				<Image src={outer} alt="" />
+				<Image src={inner} alt="" />
+			</div>
+			<h2>{daily.title}</h2>
+			<p>{daily.description}</p>
+		</div>
+		<div class="phone"><Screen locale={locale} screen="daily" sizes="(max-width: 52rem) 78vw, 420px" /></div>
+	</div>
+</section>
+
+<style>
+	section {
+		--out: clamp(3rem, 6vw, 6rem);
+		margin-block: var(--out);
+		background: var(--daily);
+	}
+
+	.wrap {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: clamp(2rem, 5vw, 6rem);
+	}
+
+	.phone {
+		width: min(78vw, 26rem);
+		margin-block: calc(var(--out) * -1);
+	}
+
+	.text {
+		padding-block: 3.5rem;
+	}
+
+	h2 {
+		font-size: clamp(4rem, 12vw, 11.5rem);
+		font-weight: 900;
+		line-height: 0.88;
+		letter-spacing: -0.05em;
+	}
+
+	p {
+		max-width: 32rem;
+		margin-top: 1.75rem;
+		font-size: var(--step-1);
+		line-height: 1.45;
+	}
+
+	.flame {
+		position: relative;
+		width: clamp(8rem, 14vw, 12rem);
+		/* The picture has empty space around the flame. */
+		margin: 0 0 -0.5rem -2.25rem;
+	}
+
+	.flame img {
+		width: 100%;
+		transform-origin: 50% 80%;
+		animation: burn 1.9s ease-in-out infinite alternate;
+	}
+
+	.flame img + img {
+		position: absolute;
+		inset: 0;
+		animation-duration: 1.3s;
+		animation-direction: alternate-reverse;
+	}
+
+	@keyframes burn {
+		from {
+			transform: scale(1.03, 0.96) rotate(-1.5deg);
+		}
+
+		to {
+			transform: scale(0.98, 1.06) rotate(1.5deg);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.flame img {
+			animation: none;
+		}
+	}
+
+	@media (max-width: 52rem) {
+		.wrap {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+
+		.phone {
+			justify-self: center;
+			margin-top: 0;
+		}
+
+		h2 {
+			font-size: clamp(3.8rem, 21vw, 9rem);
+		}
+	}
+</style>
